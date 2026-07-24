@@ -1,6 +1,6 @@
 # Hi, I'm Felipe Bernardes 👋
 
-I'm a Senior Backend Developer specializing in Java and Spring Boot, with over 6 years of experience building scalable, resilient, and high-performance applications.
+I'm a Backend Developer specializing in Java and Spring Boot, with over 6 years of experience building scalable, resilient, and high-performance applications.
 
 ## About Me
 
@@ -58,7 +58,7 @@ A responsive landing page for showcasing and selling perfumes.
 
 # Olá, eu sou o Felipe Bernardes 👋
 
-Sou Desenvolvedor Backend Sênior, especializado em Java e Spring Boot, com mais de 6 anos de experiência no desenvolvimento de aplicações escaláveis, resilientes e de alta performance.
+Sou Desenvolvedor Backend, especializado em Java e Spring Boot, com mais de 6 anos de experiência no desenvolvimento de aplicações escaláveis, resilientes e de alta performance.
 
 ## Sobre mim
 
