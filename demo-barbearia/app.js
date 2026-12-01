@@ -5,11 +5,11 @@
   var params = new URLSearchParams(location.search);
   var slug = params.get('b') || '';
   var lista = window.BARBEARIAS || [];
-  var info = lista.find(function (x) { return x.slug === slug; }) || {
+  var info = window.SITE || lista.find(function (x) { return x.slug === slug; }) || {
     slug: 'demo', nome: 'Barbearia Modelo', cidade: 'Porto Alegre', bairro: 'Centro', endereco: '', whatsapp: ''
   };
 
-  var SERVICOS = [
+  var SERVICOS = info.servicos || [
     { id: 'corte', nome: 'Corte', preco: 45, min: 30 },
     { id: 'barba', nome: 'Barba', preco: 35, min: 30 },
     { id: 'combo', nome: 'Corte + Barba', preco: 70, min: 60 },
@@ -17,7 +17,7 @@
     { id: 'sobrancelha', nome: 'Sobrancelha', preco: 15, min: 15 },
     { id: 'pigmentacao', nome: 'Pigmentação', preco: 40, min: 30 }
   ];
-  var BARBEIROS = [
+  var BARBEIROS = info.barbeiros || [
     { id: 'qualquer', nome: 'Sem preferência', desc: 'primeiro livre' },
     { id: 'b1', nome: 'Barbeiro 1', desc: 'corte e degradê' },
     { id: 'b2', nome: 'Barbeiro 2', desc: 'barba e navalha' }

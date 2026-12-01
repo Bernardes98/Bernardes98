@@ -39,6 +39,11 @@ dados = json.loads((AQUI / "data" / "barbearias.json").read_text(encoding="utf-8
 )
 
 
+def repo_url(slug):
+    nome = "los-angelos-barber" if slug == "los-angelos" else f"barbearia-{slug}"
+    return f"https://github.com/Bernardes98/{nome}"
+
+
 def fone_fmt(d):
     return f"({d[:2]}) {d[2]} {d[3:7]}-{d[7:]}"
 
@@ -49,7 +54,7 @@ ws = wb.active
 ws.title = "Prospecção"
 cab = ["#", "Barbearia", "Cidade", "Bairro", "Endereço", "WhatsApp", "Instagram",
        "Link do site demo", "Enviar no WhatsApp (clique)", "Mensagem", "Status", "Data de envio",
-       "Observações", "Fonte do contato"]
+       "Observações", "Fonte do contato", "Repositório GitHub"]
 ws.append(cab)
 F = "Arial"
 for c in ws[1]:
@@ -62,21 +67,22 @@ for i, b in enumerate(dados, start=1):
     msg = MENSAGEM.format(nome=b["nome"], link=link)
     wa = f"https://wa.me/55{b['whatsapp']}?text={quote(msg)}"
     ws.append([i, b["nome"], b["cidade"], b["bairro"], b["endereco"], fone_fmt(b["whatsapp"]),
-               b["instagram"], link, "Abrir conversa", msg, "A enviar", None, b["obs"], b["fonte"]])
+               b["instagram"], link, "Abrir conversa", msg, "A enviar", None, b["obs"], b["fonte"], repo_url(b["slug"])])
     r = ws.max_row
     ws.cell(r, 8).hyperlink = link
     ws.cell(r, 9).hyperlink = wa
     ws.cell(r, 14).hyperlink = b["fonte"]
-    for col in (8, 9, 14):
+    ws.cell(r, 15).hyperlink = repo_url(b["slug"])
+    for col in (8, 9, 14, 15):
         ws.cell(r, col).font = Font(name=F, color="0563C1", underline="single")
     for col in range(1, len(cab) + 1):
         cell = ws.cell(r, col)
-        if col not in (8, 9, 14):
+        if col not in (8, 9, 14, 15):
             cell.font = Font(name=F)
         cell.alignment = Alignment(vertical="top", wrap_text=col in (5, 10, 13))
     ws.cell(r, 12).number_format = "dd/mm/yyyy"
 
-larg = [4, 28, 13, 17, 30, 18, 20, 44, 18, 70, 14, 13, 40, 40]
+larg = [4, 28, 13, 17, 30, 18, 20, 44, 18, 70, 14, 13, 40, 40, 48]
 for idx, w in enumerate(larg, start=1):
     ws.column_dimensions[ws.cell(1, idx).column_letter].width = w
 ws.freeze_panes = "C2"

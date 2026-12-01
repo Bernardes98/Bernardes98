@@ -1,0 +1,121 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Barbearia Cesar — Agende seu horário</title>
+<meta property="og:title" content="Barbearia Cesar — Agende online">
+<meta property="og:description" content="Vim, vi e cortei. Atendimento de imperador na Vila Nova.">
+<meta name="theme-color" content="#24123a">
+<meta name="description" content="Agende seu corte e barba online, em poucos cliques.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<style>:root{--dark:#24123a;--dark2:#3a1f5c;--gold:#e2b44c;--gold2:#f2d083;--bg:#f6f2fa;--on-accent:#24123a;--accent-ink:#876b2d;--ft:'Cinzel',Impact,sans-serif;--fw:700;--tt:uppercase}</style>
+</head>
+<body>
+
+<div class="demo-bar" id="demoBar">
+  <span>⚡ Site de demonstração criado para <strong data-nome>Barbearia Cesar</strong>. Gostou? Ele pode ser seu.</span>
+  <a href="https://www.linkedin.com/in/bernardesfelipe/" target="_blank" rel="noopener">Falar com o desenvolvedor</a>
+</div>
+
+<header class="topo">
+  <a href="#" class="logo"><span class="logo-marca">C</span><span data-nome>Barbearia Cesar</span></a>
+  <nav>
+    <a href="#servicos">Serviços</a>
+    <a href="#agendar">Agendar</a>
+    <a href="#meus">Meus horários</a>
+    <a href="#painel" class="nav-painel">Painel</a>
+  </nav>
+</header>
+
+<section class="hero p-diagonal">
+  <div class="hero-inner">
+    <p class="kicker" data-local>Vila Nova · Porto Alegre · RS</p>
+    <h1 data-nome>Barbearia Cesar</h1>
+    <p class="sub">Vim, vi e cortei. Atendimento de imperador na Vila Nova. Agende online em menos de 1 minuto.</p>
+    <div class="hero-cta">
+      <a href="#agendar" class="btn btn-gold">Agendar horário</a>
+      <a href="#" class="btn btn-ghost" id="heroWhats" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+    </div>
+    <ul class="selos">
+      <li>✔ Agenda 24h</li><li>✔ Confirmação na hora</li><li>✔ Lembrete pelo WhatsApp</li>
+    </ul>
+  </div>
+</section>
+
+<section id="servicos" class="secao">
+  <h2>Serviços</h2>
+  <div class="grid-servicos" id="listaServicos"></div>
+</section>
+
+<section id="agendar" class="secao secao-escura">
+  <h2>Agende seu horário</h2>
+  <form id="formAgenda" class="agenda" novalidate>
+    <div class="passo">
+      <h3><span>1</span> Serviço</h3>
+      <div class="chips" id="chipsServico"></div>
+    </div>
+    <div class="passo">
+      <h3><span>2</span> Profissional</h3>
+      <div class="chips" id="chipsBarbeiro"></div>
+    </div>
+    <div class="passo">
+      <h3><span>3</span> Dia</h3>
+      <div class="dias" id="dias"></div>
+    </div>
+    <div class="passo">
+      <h3><span>4</span> Horário</h3>
+      <div class="horarios" id="horarios"><p class="dica">Escolha um dia para ver os horários livres.</p></div>
+    </div>
+    <div class="passo">
+      <h3><span>5</span> Seus dados</h3>
+      <div class="campos">
+        <label>Nome<input id="cliNome" required autocomplete="name" placeholder="Seu nome"></label>
+        <label>WhatsApp<input id="cliFone" required inputmode="tel" autocomplete="tel" placeholder="(51) 9 9999-9999"></label>
+      </div>
+    </div>
+    <div class="resumo" id="resumo">Selecione serviço, profissional, dia e horário.</div>
+    <p class="erro" id="erro" role="alert"></p>
+    <button class="btn btn-gold btn-full" type="submit">Confirmar agendamento</button>
+  </form>
+</section>
+
+<section id="meus" class="secao">
+  <h2>Meus horários</h2>
+  <div id="listaMeus" class="lista"></div>
+</section>
+
+<section id="painel" class="secao secao-escura painel" hidden>
+  <h2>Painel do barbeiro <small>(visão do dono)</small></h2>
+  <p class="dica">Aqui o dono vê todos os agendamentos do dia, sem anotar em caderno nem responder mensagem por mensagem.</p>
+  <div class="dias" id="painelDias"></div>
+  <div id="painelLista" class="lista"></div>
+</section>
+
+<section class="secao local">
+  <h2>Onde estamos</h2>
+  <p data-endereco>Porto Alegre - RS</p>
+  <a class="btn btn-ghost-dark" id="linkMapa" target="_blank" rel="noopener">Abrir no mapa</a>
+</section>
+
+<footer class="rodape">
+  <p><strong data-nome>Barbearia Cesar</strong> · <span data-local></span></p>
+  <p class="credito">Demonstração desenvolvida por Felipe Bernardes</p>
+</footer>
+
+<div class="modal" id="modal" hidden>
+  <div class="modal-box">
+    <div class="check">✔</div>
+    <h3>Horário reservado!</h3>
+    <p id="modalTexto"></p>
+    <a class="btn btn-gold btn-full" id="modalWhats" target="_blank" rel="noopener">Enviar confirmação no WhatsApp</a>
+    <button class="btn btn-ghost-dark btn-full" id="modalFechar" type="button">Fechar</button>
+  </div>
+</div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
