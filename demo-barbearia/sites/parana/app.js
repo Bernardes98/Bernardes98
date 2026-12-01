@@ -10,19 +10,22 @@
   };
 
   var SERVICOS = info.servicos || [
-    { id: 'corte', nome: 'Corte', preco: 45, min: 30 },
-    { id: 'barba', nome: 'Barba', preco: 35, min: 30 },
-    { id: 'combo', nome: 'Corte + Barba', preco: 70, min: 60 },
-    { id: 'degrade', nome: 'Degradê na navalha', preco: 50, min: 40 },
-    { id: 'sobrancelha', nome: 'Sobrancelha', preco: 15, min: 15 },
-    { id: 'pigmentacao', nome: 'Pigmentação', preco: 40, min: 30 }
+    { id: 'corte', nome: 'Corte', preco: 45, min: 30, desc: 'Corte na tesoura ou máquina, pensado para o formato do seu rosto.' },
+    { id: 'barba', nome: 'Barba', preco: 35, min: 30, desc: 'Toalha quente, navalha e produtos que hidratam a pele.' },
+    { id: 'combo', nome: 'Corte + Barba', preco: 70, min: 60, desc: 'O combo completo para sair renovado, com preço especial.' },
+    { id: 'degrade', nome: 'Degradê na navalha', preco: 50, min: 40, desc: 'Transição suave e acabamento na navalha, do jeito que está na moda.' },
+    { id: 'sobrancelha', nome: 'Sobrancelha', preco: 15, min: 15, desc: 'Limpeza e alinhamento na navalha para um olhar marcante.' },
+    { id: 'pigmentacao', nome: 'Pigmentação', preco: 40, min: 30, desc: 'Preenche falhas no cabelo e na barba com aspecto natural.' }
   ];
   var BARBEIROS = info.barbeiros || [
     { id: 'qualquer', nome: 'Sem preferência', desc: 'primeiro livre' },
     { id: 'b1', nome: 'Barbeiro 1', desc: 'corte e degradê' },
     { id: 'b2', nome: 'Barbeiro 2', desc: 'barba e navalha' }
   ];
-  var ICONES = { corte: 'tesoura', barba: 'navalha', combo: 'pincel', degrade: 'pente', sobrancelha: 'sobrancelha', pigmentacao: 'gota' };
+  var ICONES = { corte: 'tesoura', barba: 'navalha', combo: 'bigode', degrade: 'pente', sobrancelha: 'navalha', pigmentacao: 'tesoura' };
+  // Fotos gratuitas do Unsplash (licença Unsplash) para cada serviço
+  var FOTOS = { corte: '1622286342621-4bd786c2447c', barba: '1532710093739-9470acff878f', combo: '1596728325488-58c87691e9af', degrade: '1593702275687-f8b402bf1fb5', sobrancelha: '1599351431202-1e0f0137899a', pigmentacao: '1567894340315-735d7c361db0' };
+  function foto(id) { return 'https://images.unsplash.com/photo-' + (FOTOS[id] || FOTOS.corte) + '?w=800&q=65&auto=format&fit=crop'; }
 
   // animação de entrada ao rolar a página
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
@@ -51,6 +54,10 @@
   $('#linkMapa').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(info.nome + ' ' + endereco);
   var whatsBase = info.whatsapp ? 'https://wa.me/55' + info.whatsapp : 'https://wa.me/';
   $('#heroWhats').href = whatsBase;
+  var rw = $('#rodapeWhats');
+  if (rw && info.whatsapp) { var w = info.whatsapp; rw.href = whatsBase; rw.textContent = 'WhatsApp (' + w.slice(0, 2) + ') ' + w.slice(2, 3) + ' ' + w.slice(3, 7) + '-' + w.slice(7); }
+  var voltar = $('.topo-voltar');
+  if (voltar) window.addEventListener('scroll', function () { voltar.classList.toggle('on', window.scrollY > 600); }, { passive: true });
 
   // ---------- Armazenamento ----------
   function carregar() {
@@ -109,7 +116,10 @@
   function renderServicos() {
     if (!$('#listaServicos').children.length) $('#listaServicos').innerHTML = SERVICOS.map(function (s) {
       var ic = ICONES[s.id] || 'tesoura';
-      return '<div class="servico reveal"><div class="ic-serv"><svg><use href="#i-' + ic + '"/></svg></div><h3>' + s.nome + '</h3><div class="preco">' + brl(s.preco) + '</div><div class="tempo"><svg><use href="#i-relogio"/></svg>' + s.min + ' min</div></div>';
+      return '<div class="servico reveal"><div class="foto" style="background-image:url(\'' + foto(s.id) + '\')"></div>' +
+        '<div class="ic-serv"><svg><use href="#i-' + ic + '"/></svg></div><h3>' + s.nome + '</h3>' +
+        (s.desc ? '<p class="desc">' + s.desc + '</p>' : '') +
+        '<div class="rodape-serv"><span class="preco">' + brl(s.preco) + '</span><span class="tempo"><svg><use href="#i-relogio"/></svg>' + s.min + ' min</span></div></div>';
     }).join('');
     if (io) observar();
     var c = $('#chipsServico'); c.innerHTML = '';

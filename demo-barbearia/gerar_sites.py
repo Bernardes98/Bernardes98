@@ -86,6 +86,15 @@ def gerar(b, t):
         .replace(">sua barbearia<", f">{nome}<")
         .replace('data-local>Porto Alegre · RS<', f"data-local>{html.escape(local)}<")
     )
+    # varia a foto inicial do topo entre as barbearias
+    linhas = pagina.split("\n")
+    idx = [i for i, l in enumerate(linhas) if 'class="slide"' in l]
+    if idx:
+        sl = [linhas[i] for i in idx]
+        k = sum(map(ord, b["slug"])) % len(sl)
+        for i, l in zip(idx, sl[k:] + sl[:k]):
+            linhas[i] = l
+        pagina = "\n".join(linhas)
     (pasta / "index.html").write_text(pagina, encoding="utf-8")
 
     config = {k: b[k] for k in ("slug", "nome", "cidade", "bairro", "endereco", "whatsapp")}
