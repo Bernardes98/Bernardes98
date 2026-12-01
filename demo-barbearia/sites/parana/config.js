@@ -4,7 +4,7 @@ window.SITE = {
   "slug": "parana",
   "nome": "Barbearia Paraná",
   "cidade": "Porto Alegre",
-  "bairro": "Partenon",
-  "endereco": "-",
+  "bairro": "-",
+  "endereco": "Av. Imperatriz Leopoldina, 45 (Andreazza)",
   "whatsapp": "51994192211"
 };

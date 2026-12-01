@@ -1,6 +1,6 @@
 # Alex Tavares Barbearia — site com agendamento online
 
-Prévia de site para **Alex Tavares Barbearia** (Gravataí · RS).
+Prévia de site para **Alex Tavares Barbearia** (Parada 66 · Gravataí · RS).
 
 - Agendamento online: serviço, profissional, dia e horário; confirmação pelo WhatsApp da barbearia.
 - Área "Meus horários" para o cliente e painel do barbeiro (abra o site com `#painel` no fim do endereço).

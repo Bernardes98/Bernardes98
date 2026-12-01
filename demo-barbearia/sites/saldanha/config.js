@@ -5,6 +5,6 @@ window.SITE = {
   "nome": "Barbearia Saldanha",
   "cidade": "Porto Alegre",
   "bairro": "-",
-  "endereco": "Rua Saldanha da Gama, 256",
+  "endereco": "Rua Borborema, 887",
   "whatsapp": "51996147348"
 };

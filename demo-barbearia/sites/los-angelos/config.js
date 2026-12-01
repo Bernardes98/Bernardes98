@@ -4,7 +4,7 @@ window.SITE = {
   "slug": "los-angelos",
   "nome": "Los Angelo's Barber",
   "cidade": "Porto Alegre",
-  "bairro": "Partenon",
-  "endereco": "Av. Coronel Aparício Borges, 525",
+  "bairro": "-",
+  "endereco": "R. São Joaquim, 213",
   "whatsapp": "51996539334"
 };

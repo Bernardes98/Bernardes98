@@ -4,7 +4,7 @@ window.SITE = {
   "slug": "alex-tavares",
   "nome": "Alex Tavares Barbearia",
   "cidade": "Gravataí",
-  "bairro": "-",
-  "endereco": "-",
+  "bairro": "Parada 66",
+  "endereco": "Av. dos Estados, 440 - Parada 66",
   "whatsapp": "51998658887"
 };

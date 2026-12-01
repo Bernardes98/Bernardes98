@@ -1,6 +1,6 @@
 # Barbearia Paraná — site com agendamento online
 
-Prévia de site para **Barbearia Paraná** (Partenon · Porto Alegre · RS).
+Prévia de site para **Barbearia Paraná** (Porto Alegre · RS).
 
 - Agendamento online: serviço, profissional, dia e horário; confirmação pelo WhatsApp da barbearia.
 - Área "Meus horários" para o cliente e painel do barbeiro (abra o site com `#painel` no fim do endereço).

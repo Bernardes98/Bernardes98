@@ -1,6 +1,6 @@
 # EHB Barber Shop — site com agendamento online
 
-Prévia de site para **EHB Barber Shop** (Parque dos Anjos · Gravataí · RS).
+Prévia de site para **EHB Barber Shop** (Moradas do Sobrado · Gravataí · RS).
 
 - Agendamento online: serviço, profissional, dia e horário; confirmação pelo WhatsApp da barbearia.
 - Área "Meus horários" para o cliente e painel do barbeiro (abra o site com `#painel` no fim do endereço).

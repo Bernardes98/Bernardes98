@@ -4,7 +4,7 @@ window.SITE = {
   "slug": "ehb",
   "nome": "EHB Barber Shop",
   "cidade": "Gravataí",
-  "bairro": "Parque dos Anjos",
-  "endereco": "-",
-  "whatsapp": "51985963494"
+  "bairro": "Moradas do Sobrado",
+  "endereco": "Rua Atílio Giácomo Pessato, 33",
+  "whatsapp": "51981832894"
 };

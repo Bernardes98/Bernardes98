@@ -5,7 +5,7 @@ window.BARBEARIAS = [
   "nome": "Barbearia Saldanha",
   "cidade": "Porto Alegre",
   "bairro": "-",
-  "endereco": "Rua Saldanha da Gama, 256",
+  "endereco": "Rua Borborema, 887",
   "whatsapp": "51996147348"
  },
  {
@@ -44,8 +44,8 @@ window.BARBEARIAS = [
   "slug": "parana",
   "nome": "Barbearia Paraná",
   "cidade": "Porto Alegre",
-  "bairro": "Partenon",
-  "endereco": "-",
+  "bairro": "-",
+  "endereco": "Av. Imperatriz Leopoldina, 45 (Andreazza)",
   "whatsapp": "51994192211"
  },
  {
@@ -65,19 +65,11 @@ window.BARBEARIAS = [
   "whatsapp": "51992132715"
  },
  {
-  "slug": "compa",
-  "nome": "Compa Barbearia",
-  "cidade": "Porto Alegre",
-  "bairro": "Moinhos de Vento",
-  "endereco": "Rua Dr. Florêncio Ygartua, 19 - Loja 33",
-  "whatsapp": "51993317701"
- },
- {
   "slug": "los-angelos",
   "nome": "Los Angelo's Barber",
   "cidade": "Porto Alegre",
-  "bairro": "Partenon",
-  "endereco": "Av. Coronel Aparício Borges, 525",
+  "bairro": "-",
+  "endereco": "R. São Joaquim, 213",
   "whatsapp": "51996539334"
  },
  {
@@ -100,16 +92,16 @@ window.BARBEARIAS = [
   "slug": "ehb",
   "nome": "EHB Barber Shop",
   "cidade": "Gravataí",
-  "bairro": "Parque dos Anjos",
-  "endereco": "-",
-  "whatsapp": "51985963494"
+  "bairro": "Moradas do Sobrado",
+  "endereco": "Rua Atílio Giácomo Pessato, 33",
+  "whatsapp": "51981832894"
  },
  {
   "slug": "alex-tavares",
   "nome": "Alex Tavares Barbearia",
   "cidade": "Gravataí",
-  "bairro": "-",
-  "endereco": "-",
+  "bairro": "Parada 66",
+  "endereco": "Av. dos Estados, 440 - Parada 66",
   "whatsapp": "51998658887"
  },
  {
