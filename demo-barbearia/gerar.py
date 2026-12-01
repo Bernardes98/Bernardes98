@@ -39,6 +39,14 @@ dados = json.loads((AQUI / "data" / "barbearias.json").read_text(encoding="utf-8
 )
 
 
+def projeto(slug):
+    return "los-angelos-barber" if slug == "los-angelos" else f"barbearia-{slug}"
+
+
+def site_url(slug):
+    return f"https://{projeto(slug)}.fgbernardes98.workers.dev/"
+
+
 def repo_url(slug):
     nome = "los-angelos-barber" if slug == "los-angelos" else f"barbearia-{slug}"
     return f"https://github.com/Bernardes98/{nome}"
@@ -63,7 +71,7 @@ for c in ws[1]:
     c.alignment = Alignment(vertical="center", wrap_text=True)
 
 for i, b in enumerate(dados, start=1):
-    link = f"{BASE}?b={b['slug']}"
+    link = site_url(b["slug"])
     msg = MENSAGEM.format(nome=b["nome"], link=link)
     wa = f"https://wa.me/55{b['whatsapp']}?text={quote(msg)}"
     ws.append([i, b["nome"], b["cidade"], b["bairro"], b["endereco"], fone_fmt(b["whatsapp"]),
@@ -98,9 +106,9 @@ linhas = [
     ("Como usar esta planilha", None),
     ("1. Coluna \"Enviar no WhatsApp\": clique e o WhatsApp abre com a mensagem pronta para aquela barbearia.", None),
     ("2. Depois de enviar, mude o Status (lista suspensa) e preencha a Data de envio.", None),
-    ("3. Cada barbearia tem um link de demo próprio (?b=slug): o site já abre com o nome e o endereço dela.", None),
-    ("Endereço base do site usado nos links:", BASE),
-    ("Se publicar o site em outro endereço, rode:  python3 gerar.py <novo-endereço>  para regerar os links.", None),
+    ("3. Cada barbearia tem um site próprio publicado no Cloudflare (coluna \"Link do site demo\").", None),
+    ("Sites publicados em:", "https://<projeto>.fgbernardes98.workers.dev/"),
+    ("Para republicar após mudanças: rode publicar.sh na pasta ~/Momozi/Barbearias do Mac.", None),
     ("Cuidados", None),
     ("• Contatos vieram de diretórios públicos (fonte na última coluna) e podem estar desatualizados — veja Observações.", None),
     ("• \"Sem site próprio\" = nenhum site próprio apareceu nas buscas; confirme no Google/Instagram antes de enviar.", None),
