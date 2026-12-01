@@ -9,7 +9,8 @@
 <meta name="theme-color" content="#111111">
 <meta name="description" content="Agende seu corte e barba online, em poucos cliques.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="preconnect" href="https://images.unsplash.com">
+<link href="https://fonts.googleapis.com/css2?family=Abril+Fatface&family=Cinzel:wght@500;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>:root{--dark:#111111;--dark2:#2a2418;--gold:#d9a441;--gold2:#f0c56b;--bg:#faf6ee;--on-accent:#111111;--accent-ink:#8d6a2a;--ft:'Abril Fatface',Impact,sans-serif;--fw:400;--tt:none}</style>
 <script>document.documentElement.classList.add('js')</script>
@@ -22,13 +23,15 @@
   <symbol id="i-navalha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15 15 4h4v4L8 19z"/><path d="M8 19l-3.5 3.5"/><path d="M12 7l4 4"/></symbol>
   <symbol id="i-pente" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="5" rx="1.5"/><path d="M5 10v8M8 10v8M11 10v8M14 10v8M17 10v8M20 10v6"/></symbol>
   <symbol id="i-bigode" viewBox="0 0 24 24"><path fill="currentColor" d="M12 11.2c-1.4-2.4-4.9-3-7-1.1-1 .9-1.4 2.7-3 2.8 1 2 3.9 3 6 2 2-.9 3.1-2 4-3.8.9 1.8 2 2.9 4 3.8 2.1 1 5-.1 6-2-1.6-.1-2-1.9-3-2.8-2.1-1.9-5.6-1.3-7 1.1z"/></symbol>
-  <symbol id="i-pincel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 13h6v7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/><path d="M8 13c-1-3 0-8 4-10 4 2 5 7 4 10z"/></symbol>
-  <symbol id="i-sobrancelha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 13c3.5-5 14.5-5 18 0"/><path d="M7 17h10" opacity=".5"/></symbol>
-  <symbol id="i-gota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></symbol>
   <symbol id="i-relogio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></symbol>
   <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
   <symbol id="i-whats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-calendario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3.5" y="5" width="17" height="15" rx="2"/><path d="M3.5 10h17M8 3v4M16 3v4"/></symbol>
+  <symbol id="i-usuario" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></symbol>
+  <symbol id="i-sino" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M6 16V11a6 6 0 0 1 12 0v5l2 2H4z"/><path d="M10 20a2 2 0 0 0 4 0"/></symbol>
+  <symbol id="i-raio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M13 3 5 14h6l-1 7 8-11h-6z"/></symbol>
+  <symbol id="i-seta" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 15l6-6 6 6"/></symbol>
 </svg>
 
 <div class="demo-bar" id="demoBar">
@@ -40,50 +43,55 @@
   <a href="#" class="logo"><span class="logo-marca">LA</span><span data-nome>Los Angelo&#x27;s Barber</span></a>
   <nav>
     <a href="#servicos">Serviços</a>
-    <a href="#agendar" class="nav-cta">Agendar</a>
+    <a href="#agendar">Agendar</a>
+    <a href="#local">Onde estamos</a>
     <a href="#meus">Meus horários</a>
     <a href="#painel" class="nav-painel">Painel</a>
   </nav>
+  <a href="#agendar" class="btn btn-gold btn-sm topo-cta">Agendar</a>
 </header>
 
 <section class="hero p-radial">
-  <div class="poste poste-esq" aria-hidden="true"></div>
-  <div class="poste poste-dir" aria-hidden="true"></div>
-  <svg class="flutua f1" aria-hidden="true"><use href="#i-tesoura"/></svg>
-  <svg class="flutua f2" aria-hidden="true"><use href="#i-pente"/></svg>
-  <svg class="flutua f3" aria-hidden="true"><use href="#i-navalha"/></svg>
-  <svg class="flutua f4" aria-hidden="true"><use href="#i-pincel"/></svg>
+  <div class="slides" aria-hidden="true">
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1503951914875-452162b0f3f1?w=1920&q=70&auto=format&fit=crop')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1585747860715-2ba37e788b70?w=1920&q=70&auto=format&fit=crop')"></div>
+    <div class="slide" style="background-image:url('https://images.unsplash.com/photo-1622287162716-f311baa1a2b8?w=1920&q=70&auto=format&fit=crop')"></div>
+  </div>
   <div class="hero-inner">
     <p class="kicker" data-local>Porto Alegre · RS</p>
     <h1 data-nome>Los Angelo&#x27;s Barber</h1>
-    <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#i-bigode"/></svg><span></span></div>
+    <span class="linha"></span>
     <p class="sub">Barbearia familiar administrada por 2 irmãos. Ambiente acolhedor, corte, barba e tradição. Agende online em menos de 1 minuto.</p>
     <div class="hero-cta">
-      <a href="#agendar" class="btn btn-gold">Agendar horário</a>
+      <a href="#agendar" class="btn btn-gold"><svg class="ic"><use href="#i-calendario"/></svg>Agendar horário</a>
       <a href="#" class="btn btn-ghost" id="heroWhats" target="_blank" rel="noopener"><svg class="ic"><use href="#i-whats"/></svg>WhatsApp</a>
     </div>
-    <ul class="selos">
-      <li><svg class="ic"><use href="#i-relogio"/></svg>Agenda 24h</li>
-      <li><svg class="ic"><use href="#i-check"/></svg>Confirmação na hora</li>
-      <li><svg class="ic"><use href="#i-whats"/></svg>Lembrete no WhatsApp</li>
-    </ul>
   </div>
-  <a href="#servicos" class="rolar" aria-label="Ver serviços"><span></span></a>
+  <div class="pontos" aria-hidden="true"><span></span><span></span><span></span></div>
+</section>
+
+<section class="beneficios">
+  <div class="beneficio reveal"><svg><use href="#i-calendario"/></svg>Agenda online 24h</div>
+  <div class="beneficio reveal"><svg><use href="#i-check"/></svg>Confirmação na hora</div>
+  <div class="beneficio reveal"><svg><use href="#i-usuario"/></svg>Escolha seu barbeiro</div>
+  <div class="beneficio reveal"><svg><use href="#i-sino"/></svg>Lembrete no WhatsApp</div>
+  <div class="beneficio reveal"><svg><use href="#i-raio"/></svg>Sem fila de espera</div>
 </section>
 
 <section id="servicos" class="secao">
   <div class="titulo reveal">
-    <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#i-tesoura"/></svg><span></span></div>
-    <h2>Serviços</h2>
-    <p>Do corte clássico ao degradê na navalha.</p>
+    <h2>Nossos serviços</h2>
+    <span class="linha"></span>
+    <p>Do corte clássico ao degradê na navalha, com o capricho de sempre.</p>
   </div>
   <div class="grid-servicos" id="listaServicos"></div>
+  <div class="centro reveal"><a href="#agendar" class="btn btn-gold">Agendar agora</a></div>
 </section>
 
 <section id="agendar" class="secao secao-escura">
   <div class="titulo reveal">
-    <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#i-navalha"/></svg><span></span></div>
     <h2>Agende seu horário</h2>
+    <span class="linha"></span>
     <p>Escolha, confirme e pronto. Leva menos de 1 minuto.</p>
   </div>
   <form id="formAgenda" class="agenda reveal" novalidate>
@@ -116,38 +124,55 @@
   </form>
 </section>
 
+<section id="local" class="faixa-foto">
+  <div class="faixa-box reveal">
+    <svg class="local-ic"><use href="#i-pin"/></svg>
+    <h2>Encontre a gente</h2>
+    <span class="linha"></span>
+    <p data-endereco>Porto Alegre - RS</p>
+    <a class="btn btn-gold" id="linkMapa" target="_blank" rel="noopener">Ver no mapa</a>
+  </div>
+</section>
+
 <section id="meus" class="secao">
   <div class="titulo reveal">
-    <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#i-relogio"/></svg><span></span></div>
     <h2>Meus horários</h2>
+    <span class="linha"></span>
   </div>
   <div id="listaMeus" class="lista"></div>
 </section>
 
 <section id="painel" class="secao secao-escura painel" hidden>
   <div class="titulo">
-    <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#i-pente"/></svg><span></span></div>
     <h2>Painel do barbeiro</h2>
+    <span class="linha"></span>
     <p>Todos os agendamentos do dia, sem caderno e sem responder mensagem por mensagem.</p>
   </div>
   <div class="dias" id="painelDias"></div>
   <div id="painelLista" class="lista"></div>
 </section>
 
-<section class="secao local">
-  <div class="local-card reveal">
-    <svg class="local-ic"><use href="#i-pin"/></svg>
-    <h2>Onde estamos</h2>
-    <p data-endereco>Porto Alegre - RS</p>
-    <a class="btn btn-ghost-dark" id="linkMapa" target="_blank" rel="noopener">Abrir no mapa</a>
-  </div>
-</section>
-
 <footer class="rodape">
-  <svg class="rodape-ic" aria-hidden="true"><use href="#i-bigode"/></svg>
-  <p><strong data-nome>Los Angelo&#x27;s Barber</strong> · <span data-local></span></p>
-  <p class="credito">Demonstração desenvolvida por Felipe Bernardes</p>
+  <div class="rodape-grid">
+    <div>
+      <p class="rodape-nome"><svg class="rodape-ic" aria-hidden="true"><use href="#i-bigode"/></svg><strong data-nome>Los Angelo&#x27;s Barber</strong></p>
+      <p data-local></p>
+    </div>
+    <div>
+      <h4>Atendimento</h4>
+      <p><a id="rodapeWhats" target="_blank" rel="noopener">WhatsApp</a></p>
+      <p>Seg. a sex. das 9h às 19h<br>Sábado das 9h às 17h</p>
+    </div>
+    <div>
+      <h4>Navegação</h4>
+      <p><a href="#servicos">Serviços</a><br><a href="#agendar">Agendar</a><br><a href="#meus">Meus horários</a></p>
+    </div>
+  </div>
+  <p class="credito">Demonstração desenvolvida por Felipe Bernardes · Fotos: Unsplash</p>
 </footer>
+
+<a href="#agendar" class="aba-agendar"><svg><use href="#i-calendario"/></svg><span>Agendar</span></a>
+<a href="#" class="topo-voltar" aria-label="Voltar ao topo"><svg><use href="#i-seta"/></svg></a>
 
 <div class="modal" id="modal" hidden>
   <div class="modal-box">
