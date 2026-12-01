@@ -12,8 +12,24 @@
 <link href="https://fonts.googleapis.com/css2?family=Alfa+Slab+One&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <style>:root{--dark:#0e0e0e;--dark2:#262626;--gold:#f2f2f2;--gold2:#ffffff;--bg:#f2f2f2;--on-accent:#0e0e0e;--accent-ink:#6c6c6c;--ft:'Alfa Slab One',Impact,sans-serif;--fw:400;--tt:uppercase}</style>
+<script>document.documentElement.classList.add('js')</script>
 </head>
 <body>
+
+<!-- Ícones de barbearia -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-tesoura" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.12 15.88M14.47 14.48 20 20M8.12 8.12 12 12"/></symbol>
+  <symbol id="i-navalha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 15 15 4h4v4L8 19z"/><path d="M8 19l-3.5 3.5"/><path d="M12 7l4 4"/></symbol>
+  <symbol id="i-pente" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="3" y="5" width="18" height="5" rx="1.5"/><path d="M5 10v8M8 10v8M11 10v8M14 10v8M17 10v8M20 10v6"/></symbol>
+  <symbol id="i-bigode" viewBox="0 0 24 24"><path fill="currentColor" d="M12 11.2c-1.4-2.4-4.9-3-7-1.1-1 .9-1.4 2.7-3 2.8 1 2 3.9 3 6 2 2-.9 3.1-2 4-3.8.9 1.8 2 2.9 4 3.8 2.1 1 5-.1 6-2-1.6-.1-2-1.9-3-2.8-2.1-1.9-5.6-1.3-7 1.1z"/></symbol>
+  <symbol id="i-pincel" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M9 13h6v7a1 1 0 0 1-1 1h-4a1 1 0 0 1-1-1z"/><path d="M8 13c-1-3 0-8 4-10 4 2 5 7 4 10z"/></symbol>
+  <symbol id="i-sobrancelha" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M3 13c3.5-5 14.5-5 18 0"/><path d="M7 17h10" opacity=".5"/></symbol>
+  <symbol id="i-gota" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 3c3 4 6 7 6 11a6 6 0 0 1-12 0c0-4 3-7 6-11z"/></symbol>
+  <symbol id="i-relogio" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5 10 17 19 7"/></symbol>
+  <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5A7 7 0 0 0 5 9.5C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="i-whats" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><path d="M4 20l1.3-4A8 8 0 1 1 8.5 19z"/><path d="M9 9.5c0 3 2.5 5.5 5.5 5.5l1-1.5-2-1-1 1c-1-.5-2-1.5-2.5-2.5l1-1-1-2z" fill="currentColor" stroke="none"/></symbol>
+</svg>
 
 <div class="demo-bar" id="demoBar">
   <span>⚡ Site de demonstração criado para <strong data-nome>Barbearia Mamute</strong>. Gostou? Ele pode ser seu.</span>
@@ -24,35 +40,53 @@
   <a href="#" class="logo"><span class="logo-marca">M</span><span data-nome>Barbearia Mamute</span></a>
   <nav>
     <a href="#servicos">Serviços</a>
-    <a href="#agendar">Agendar</a>
+    <a href="#agendar" class="nav-cta">Agendar</a>
     <a href="#meus">Meus horários</a>
     <a href="#painel" class="nav-painel">Painel</a>
   </nav>
 </header>
 
 <section class="hero p-grade">
+  <div class="poste poste-esq" aria-hidden="true"></div>
+  <div class="poste poste-dir" aria-hidden="true"></div>
+  <svg class="flutua f1" aria-hidden="true"><use href="#i-tesoura"/></svg>
+  <svg class="flutua f2" aria-hidden="true"><use href="#i-pente"/></svg>
+  <svg class="flutua f3" aria-hidden="true"><use href="#i-navalha"/></svg>
+  <svg class="flutua f4" aria-hidden="true"><use href="#i-pincel"/></svg>
   <div class="hero-inner">
     <p class="kicker" data-local>Salgado Filho · Gravataí · RS</p>
     <h1 data-nome>Barbearia Mamute</h1>
+    <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#i-bigode"/></svg><span></span></div>
     <p class="sub">Barba de respeito, tamanho mamute. Na Nestor de Moura Jardim, Gravataí. Agende online em menos de 1 minuto.</p>
     <div class="hero-cta">
       <a href="#agendar" class="btn btn-gold">Agendar horário</a>
-      <a href="#" class="btn btn-ghost" id="heroWhats" target="_blank" rel="noopener">Chamar no WhatsApp</a>
+      <a href="#" class="btn btn-ghost" id="heroWhats" target="_blank" rel="noopener"><svg class="ic"><use href="#i-whats"/></svg>WhatsApp</a>
     </div>
     <ul class="selos">
-      <li>✔ Agenda 24h</li><li>✔ Confirmação na hora</li><li>✔ Lembrete pelo WhatsApp</li>
+      <li><svg class="ic"><use href="#i-relogio"/></svg>Agenda 24h</li>
+      <li><svg class="ic"><use href="#i-check"/></svg>Confirmação na hora</li>
+      <li><svg class="ic"><use href="#i-whats"/></svg>Lembrete no WhatsApp</li>
     </ul>
   </div>
+  <a href="#servicos" class="rolar" aria-label="Ver serviços"><span></span></a>
 </section>
 
 <section id="servicos" class="secao">
-  <h2>Serviços</h2>
+  <div class="titulo reveal">
+    <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#i-tesoura"/></svg><span></span></div>
+    <h2>Serviços</h2>
+    <p>Do corte clássico ao degradê na navalha.</p>
+  </div>
   <div class="grid-servicos" id="listaServicos"></div>
 </section>
 
 <section id="agendar" class="secao secao-escura">
-  <h2>Agende seu horário</h2>
-  <form id="formAgenda" class="agenda" novalidate>
+  <div class="titulo reveal">
+    <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#i-navalha"/></svg><span></span></div>
+    <h2>Agende seu horário</h2>
+    <p>Escolha, confirme e pronto. Leva menos de 1 minuto.</p>
+  </div>
+  <form id="formAgenda" class="agenda reveal" novalidate>
     <div class="passo">
       <h3><span>1</span> Serviço</h3>
       <div class="chips" id="chipsServico"></div>
@@ -83,31 +117,41 @@
 </section>
 
 <section id="meus" class="secao">
-  <h2>Meus horários</h2>
+  <div class="titulo reveal">
+    <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#i-relogio"/></svg><span></span></div>
+    <h2>Meus horários</h2>
+  </div>
   <div id="listaMeus" class="lista"></div>
 </section>
 
 <section id="painel" class="secao secao-escura painel" hidden>
-  <h2>Painel do barbeiro <small>(visão do dono)</small></h2>
-  <p class="dica">Aqui o dono vê todos os agendamentos do dia, sem anotar em caderno nem responder mensagem por mensagem.</p>
+  <div class="titulo">
+    <div class="ornamento" aria-hidden="true"><span></span><svg><use href="#i-pente"/></svg><span></span></div>
+    <h2>Painel do barbeiro</h2>
+    <p>Todos os agendamentos do dia, sem caderno e sem responder mensagem por mensagem.</p>
+  </div>
   <div class="dias" id="painelDias"></div>
   <div id="painelLista" class="lista"></div>
 </section>
 
 <section class="secao local">
-  <h2>Onde estamos</h2>
-  <p data-endereco>Porto Alegre - RS</p>
-  <a class="btn btn-ghost-dark" id="linkMapa" target="_blank" rel="noopener">Abrir no mapa</a>
+  <div class="local-card reveal">
+    <svg class="local-ic"><use href="#i-pin"/></svg>
+    <h2>Onde estamos</h2>
+    <p data-endereco>Porto Alegre - RS</p>
+    <a class="btn btn-ghost-dark" id="linkMapa" target="_blank" rel="noopener">Abrir no mapa</a>
+  </div>
 </section>
 
 <footer class="rodape">
+  <svg class="rodape-ic" aria-hidden="true"><use href="#i-bigode"/></svg>
   <p><strong data-nome>Barbearia Mamute</strong> · <span data-local></span></p>
   <p class="credito">Demonstração desenvolvida por Felipe Bernardes</p>
 </footer>
 
 <div class="modal" id="modal" hidden>
   <div class="modal-box">
-    <div class="check">✔</div>
+    <div class="check"><svg><use href="#i-check"/></svg></div>
     <h3>Horário reservado!</h3>
     <p id="modalTexto"></p>
     <a class="btn btn-gold btn-full" id="modalWhats" target="_blank" rel="noopener">Enviar confirmação no WhatsApp</a>

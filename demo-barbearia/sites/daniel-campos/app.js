@@ -22,6 +22,19 @@
     { id: 'b1', nome: 'Barbeiro 1', desc: 'corte e degradê' },
     { id: 'b2', nome: 'Barbeiro 2', desc: 'barba e navalha' }
   ];
+  var ICONES = { corte: 'tesoura', barba: 'navalha', combo: 'pincel', degrade: 'pente', sobrancelha: 'sobrancelha', pigmentacao: 'gota' };
+
+  // animação de entrada ao rolar a página
+  var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
+    es.forEach(function (e) { if (e.isIntersecting) { e.target.classList.add('on'); io.unobserve(e.target); } });
+  }, { threshold: 0.12 }) : null;
+  function observar() {
+    document.querySelectorAll('.reveal:not(.on)').forEach(function (el, i) {
+      if (!io) { el.classList.add('on'); return; }
+      if (el.classList.contains('servico')) el.style.transitionDelay = (i % 6) * 70 + 'ms';
+      io.observe(el);
+    });
+  }
   var DIAS_SEMANA = ['dom', 'seg', 'ter', 'qua', 'qui', 'sex', 'sáb'];
   var KEY = 'agenda-demo:' + info.slug;
 
@@ -94,9 +107,11 @@
   }
 
   function renderServicos() {
-    $('#listaServicos').innerHTML = SERVICOS.map(function (s) {
-      return '<div class="servico"><h3>' + s.nome + '</h3><div class="preco">' + brl(s.preco) + '</div><div class="tempo">' + s.min + ' min</div></div>';
+    if (!$('#listaServicos').children.length) $('#listaServicos').innerHTML = SERVICOS.map(function (s) {
+      var ic = ICONES[s.id] || 'tesoura';
+      return '<div class="servico reveal"><div class="ic-serv"><svg><use href="#i-' + ic + '"/></svg></div><h3>' + s.nome + '</h3><div class="preco">' + brl(s.preco) + '</div><div class="tempo"><svg><use href="#i-relogio"/></svg>' + s.min + ' min</div></div>';
     }).join('');
+    if (io) observar();
     var c = $('#chipsServico'); c.innerHTML = '';
     SERVICOS.forEach(function (s) {
       c.appendChild(botao('chip', s.nome + '<small>' + brl(s.preco) + '</small>', sel.servico === s.id, function () { sel.servico = s.id; render(); }));
@@ -112,7 +127,7 @@
     var c = $('#dias'); c.innerHTML = '';
     proximosDias(14).forEach(function (d) {
       var di = iso(d), fechado = d.getDay() === 0;
-      c.appendChild(botao('dia', '<small>' + DIAS_SEMANA[d.getDay()] + '</small><b>' + d.getDate() + '</b><small>' + (fechado ? 'fechado' : String(d.getMonth() + 1).padStart(2, '0')) + '</small>',
+      c.appendChild(botao('dia', '<small>' + DIAS_SEMANA[d.getDay()] + '</small><b>' + d.getDate() + '</b><small>' + String(d.getMonth() + 1).padStart(2, '0') + '</small>',
         sel.data === di, function () { sel.data = di; sel.hora = null; render(); }, fechado));
     });
   }
@@ -225,5 +240,6 @@
   window.addEventListener('hashchange', mostrarPainel);
 
   render();
+  observar();
   mostrarPainel();
 })();
