@@ -8,7 +8,8 @@
   "whatsapp": "51996147348",
   "instagram": "@barbeariasaldanha",
   "fonte": "https://www.facebook.com/BarbeariaSaldanha/",
-  "obs": "Endereço atualizado pela bio do Instagram (diretório tinha R. Saldanha da Gama, 256). Agenda pelo WhatsApp."
+  "obs": "Endereço atualizado pela bio do Instagram (diretório tinha R. Saldanha da Gama, 256). Agenda pelo WhatsApp.",
+  "ja_agenda": false
  },
  {
   "slug": "dia-e-noite",
@@ -19,7 +20,8 @@
   "whatsapp": "51996816449",
   "instagram": "-",
   "fonte": "https://guia.poa.br/sobre/barbearia-dia-e-noite-porto-alegre-rs-33528145",
-  "obs": ""
+  "obs": "",
+  "ja_agenda": false
  },
  {
   "slug": "nove-tres-quartos",
@@ -30,7 +32,8 @@
   "whatsapp": "51990187305",
   "instagram": "@barbershop934 (confirmar)",
   "fonte": "https://www.telelistas.net/locais/rs/porto+alegre/produtos+para+cabeleireiros+e+saloes+de+beleza/bu-20354577/barbearia+nove+tres+quartos+em+centro+historico",
-  "obs": "Perfil @barbershop934 (Barber Shop 9 3/4) tem WhatsApp DDD 11 e endereço R. Prof. João Machado, 586 — confirmar se é a mesma barbearia antes de enviar."
+  "obs": "Perfil @barbershop934 (Barber Shop 9 3/4) tem WhatsApp DDD 11 e endereço R. Prof. João Machado, 586 — confirmar se é a mesma barbearia antes de enviar.",
+  "ja_agenda": false
  },
  {
   "slug": "cesar",
@@ -41,7 +44,8 @@
   "whatsapp": "51991075739",
   "instagram": "-",
   "fonte": "https://barbeariaspertodemim.com/e/barbearia-cesar-agadgz/",
-  "obs": ""
+  "obs": "",
+  "ja_agenda": false
  },
  {
   "slug": "ls",
@@ -52,7 +56,8 @@
   "whatsapp": "51993070747",
   "instagram": "-",
   "fonte": "https://barbeariaspertodemim.com/e/barbearia-ls-abypbq/",
-  "obs": "Apenas 1 fonte."
+  "obs": "Apenas 1 fonte.",
+  "ja_agenda": false
  },
  {
   "slug": "parana",
@@ -63,7 +68,8 @@
   "whatsapp": "51994192211",
   "instagram": "@paranabarbeiro",
   "fonte": "https://barbeariaspertodemim.com/e/barbearia-parana-ajdkbq/",
-  "obs": "2 unidades (Andreazza e Macromix). Já usa agendamento pela ForCut (link na bio)."
+  "obs": "2 unidades (Andreazza e Macromix). Já usa agendamento pela ForCut (link na bio).",
+  "ja_agenda": true
  },
  {
   "slug": "marcos",
@@ -74,7 +80,8 @@
   "whatsapp": "51982404664",
   "instagram": "-",
   "fonte": "https://barbeariaspertodemim.com/e/marcos-barbearia-amlmgw/",
-  "obs": "Apenas 1 fonte."
+  "obs": "Apenas 1 fonte.",
+  "ja_agenda": false
  },
  {
   "slug": "daniel-campos",
@@ -85,7 +92,8 @@
   "whatsapp": "51992132715",
   "instagram": "-",
   "fonte": "https://guia.poa.br/sobre/barbearia-daniel-campos-porto-alegre-rs-17658118",
-  "obs": "Fonte trazia 8 dígitos (9213-2715); 9º dígito adicionado — confirmar."
+  "obs": "Fonte trazia 8 dígitos (9213-2715); 9º dígito adicionado — confirmar.",
+  "ja_agenda": false
  },
  {
   "slug": "los-angelos",
@@ -96,7 +104,8 @@
   "whatsapp": "51996539334",
   "instagram": "@losangelosbarber",
   "fonte": "https://www.facebook.com/LosAngelosBarber/",
-  "obs": "Endereço atualizado pela bio (CEP 90870-070). Fontes divergem no número; barbearia familiar de 2 irmãos."
+  "obs": "Endereço atualizado pela bio (CEP 90870-070). Fontes divergem no número; barbearia familiar de 2 irmãos.",
+  "ja_agenda": false
  },
  {
   "slug": "mamute",
@@ -107,7 +116,8 @@
   "whatsapp": "51985253484",
   "instagram": "@barbearia.mamute737",
   "fonte": "https://gravatai.net.br/sobre/barbearia-mamute-gravatai-rs",
-  "obs": "Bio do Instagram tem outro WhatsApp: (51) 9257-3340; o número da planilha aparece nos posts. Agendamento por link na bio."
+  "obs": "Bio do Instagram tem outro WhatsApp: (51) 9257-3340; o número da planilha aparece nos posts. Agendamento por link na bio.",
+  "ja_agenda": true
  },
  {
   "slug": "paraiso-55",
@@ -118,7 +128,8 @@
   "whatsapp": "51983314777",
   "instagram": "-",
   "fonte": "https://gravatai.net.br/sobre/barbearia-e-brecho-paraiso-no-55-gravatai-rs",
-  "obs": ""
+  "obs": "",
+  "ja_agenda": false
  },
  {
   "slug": "ehb",
@@ -129,7 +140,8 @@
   "whatsapp": "51981832894",
   "instagram": "@ehb_barbershop",
   "fonte": "https://barbeariaspertodemim.com/e/ehb-barber-shop-agsqwn/",
-  "obs": "WhatsApp atualizado pela bio do Instagram. JÁ USA agenda online (AppBarber) — oferecer site próprio como diferencial. ~9,8 mil seguidores."
+  "obs": "WhatsApp atualizado pela bio do Instagram. JÁ USA agenda online (AppBarber) — oferecer site próprio como diferencial. ~9,8 mil seguidores.",
+  "ja_agenda": true
  },
  {
   "slug": "alex-tavares",
@@ -140,7 +152,8 @@
   "whatsapp": "51998658887",
   "instagram": "@barbearia.alextavares",
   "fonte": "https://gravatai.net.br/barbeiros-em-gravatai-rs",
-  "obs": "Tradição desde 1997."
+  "obs": "Tradição desde 1997.",
+  "ja_agenda": false
  },
  {
   "slug": "bibi",
@@ -151,7 +164,8 @@
   "whatsapp": "51992974961",
   "instagram": "-",
   "fonte": "https://barbeariaspertodemim.com/e/barbearia-do-bibi-akifjg/",
-  "obs": ""
+  "obs": "",
+  "ja_agenda": false
  },
  {
   "slug": "mister-rocha",
@@ -162,6 +176,7 @@
   "whatsapp": "51999364443",
   "instagram": "@mrrochabarber_",
   "fonte": "https://www.facebook.com/mrrochabarber/",
-  "obs": "Perfil ativo no Instagram (409 posts), WhatsApp da bio confere com a planilha."
+  "obs": "Perfil ativo no Instagram (409 posts), WhatsApp da bio confere com a planilha.",
+  "ja_agenda": false
  }
 ]

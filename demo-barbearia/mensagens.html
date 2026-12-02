@@ -1,0 +1,274 @@
+<!doctype html>
+<html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Mensagens prontas</title>
+<style>
+:root{--bg:#f4f2ee;--card:#fff;--ink:#1c1c1c;--muted:#6b6b6b;--line:#e4e0d8;--verde:#1f8f4e;--ouro:#b8892c;--alerta:#b54708}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#111;--card:#1b1b1b;--ink:#eee;--muted:#a3a3a3;--line:#2c2c2c}}
+:root[data-theme="dark"]{--bg:#111;--card:#1b1b1b;--ink:#eee;--muted:#a3a3a3;--line:#2c2c2c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+main{max-width:760px;margin:0 auto;padding:28px 16px 60px}
+h1{font-size:1.6rem;margin:0 0 6px}.intro{color:var(--muted);margin:0 0 24px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px;margin-bottom:16px}
+.card.alerta{border-color:var(--alerta)}
+.card header{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.card h2{font-size:1.1rem;margin:0}.card header p{margin:2px 0 0;color:var(--muted);font-size:.88rem}
+.tag{font-size:.72rem;border:1px solid var(--line);border-radius:99px;padding:3px 10px;white-space:nowrap;color:var(--muted)}
+.aviso{background:color-mix(in srgb,var(--alerta) 12%,transparent);color:var(--alerta);border-radius:8px;padding:8px 10px;font-size:.86rem;margin:12px 0 0}
+.msg{white-space:pre-wrap;background:var(--bg);border-radius:10px;padding:14px;margin:14px 0;font-size:.95rem;word-break:break-word}
+.acoes{display:flex;gap:8px;flex-wrap:wrap}
+.acoes button,.acoes a{font:inherit;font-size:.9rem;font-weight:600;border-radius:99px;padding:9px 16px;cursor:pointer;text-decoration:none;border:1px solid var(--line);background:transparent;color:var(--ink)}
+.acoes .copiar{background:var(--ouro);border-color:var(--ouro);color:#fff}
+.acoes .copiar.ok{background:var(--verde);border-color:var(--verde)}
+.acoes .wa{color:var(--verde);border-color:var(--verde)}
+</style></head><body><main>
+<h1>Mensagens prontas</h1>
+<p class="intro">15 barbearias. Clique em <b>Copiar mensagem</b> e cole no WhatsApp, ou em <b>Abrir no WhatsApp</b> para a conversa abrir com o texto já escrito. As que pedem confirmação estão no fim, com aviso em laranja.</p>
+<article class="card">
+  <header><div><h2>Barbearia Cesar</h2><p>Porto Alegre · Vila Nova · WhatsApp (51) 9 9107-5739</p></div>
+  <span class="tag">Sem site</span></header>
+  
+  <div class="msg">Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.
+
+Vi que a Barbearia Cesar ainda não tem site próprio, então montei uma demonstração de como ficaria um site de vocês, já com agendamento online: o cliente escolhe o serviço, o barbeiro, o dia e o horário, sem precisar esperar resposta no WhatsApp.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-cesar.fgbernardes98.workers.dev/
+
+Se curtirem, ajusto com os serviços, preços, fotos e a cara de vocês. Posso mostrar como funciona em 5 minutinhos?</div>
+  <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>
+  <a class="wa" href="https://wa.me/5551991075739?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Aqui%20%C3%A9%20o%20Felipe%2C%20sou%20desenvolvedor%20aqui%20da%20regi%C3%A3o%20de%20Porto%20Alegre.%0A%0AVi%20que%20a%20Barbearia%20Cesar%20ainda%20n%C3%A3o%20tem%20site%20pr%C3%B3prio%2C%20ent%C3%A3o%20montei%20uma%20demonstra%C3%A7%C3%A3o%20de%20como%20ficaria%20um%20site%20de%20voc%C3%AAs%2C%20j%C3%A1%20com%20agendamento%20online%3A%20o%20cliente%20escolhe%20o%20servi%C3%A7o%2C%20o%20barbeiro%2C%20o%20dia%20e%20o%20hor%C3%A1rio%2C%20sem%20precisar%20esperar%20resposta%20no%20WhatsApp.%0A%0AD%C3%A1%20uma%20olhada%20%28abre%20melhor%20no%20celular%29%3A%0Ahttps%3A//barbearia-cesar.fgbernardes98.workers.dev/%0A%0ASe%20curtirem%2C%20ajusto%20com%20os%20servi%C3%A7os%2C%20pre%C3%A7os%2C%20fotos%20e%20a%20cara%20de%20voc%C3%AAs.%20Posso%20mostrar%20como%20funciona%20em%205%20minutinhos%3F" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <a class="site" href="https://barbearia-cesar.fgbernardes98.workers.dev/" target="_blank" rel="noopener">Ver site</a></div>
+</article>
+<article class="card">
+  <header><div><h2>Barbearia Dia e Noite</h2><p>Porto Alegre · Centro Histórico · WhatsApp (51) 9 9681-6449</p></div>
+  <span class="tag">Sem site</span></header>
+  
+  <div class="msg">Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.
+
+Vi que a Barbearia Dia e Noite ainda não tem site próprio, então montei uma demonstração de como ficaria um site de vocês, já com agendamento online: o cliente escolhe o serviço, o barbeiro, o dia e o horário, sem precisar esperar resposta no WhatsApp.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-dia-e-noite.fgbernardes98.workers.dev/
+
+Se curtirem, ajusto com os serviços, preços, fotos e a cara de vocês. Posso mostrar como funciona em 5 minutinhos?</div>
+  <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>
+  <a class="wa" href="https://wa.me/5551996816449?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Aqui%20%C3%A9%20o%20Felipe%2C%20sou%20desenvolvedor%20aqui%20da%20regi%C3%A3o%20de%20Porto%20Alegre.%0A%0AVi%20que%20a%20Barbearia%20Dia%20e%20Noite%20ainda%20n%C3%A3o%20tem%20site%20pr%C3%B3prio%2C%20ent%C3%A3o%20montei%20uma%20demonstra%C3%A7%C3%A3o%20de%20como%20ficaria%20um%20site%20de%20voc%C3%AAs%2C%20j%C3%A1%20com%20agendamento%20online%3A%20o%20cliente%20escolhe%20o%20servi%C3%A7o%2C%20o%20barbeiro%2C%20o%20dia%20e%20o%20hor%C3%A1rio%2C%20sem%20precisar%20esperar%20resposta%20no%20WhatsApp.%0A%0AD%C3%A1%20uma%20olhada%20%28abre%20melhor%20no%20celular%29%3A%0Ahttps%3A//barbearia-dia-e-noite.fgbernardes98.workers.dev/%0A%0ASe%20curtirem%2C%20ajusto%20com%20os%20servi%C3%A7os%2C%20pre%C3%A7os%2C%20fotos%20e%20a%20cara%20de%20voc%C3%AAs.%20Posso%20mostrar%20como%20funciona%20em%205%20minutinhos%3F" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <a class="site" href="https://barbearia-dia-e-noite.fgbernardes98.workers.dev/" target="_blank" rel="noopener">Ver site</a></div>
+</article>
+<article class="card">
+  <header><div><h2>Barbearia LS</h2><p>Porto Alegre · Sarandi · WhatsApp (51) 9 9307-0747</p></div>
+  <span class="tag">Sem site</span></header>
+  
+  <div class="msg">Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.
+
+Vi que a Barbearia LS ainda não tem site próprio, então montei uma demonstração de como ficaria um site de vocês, já com agendamento online: o cliente escolhe o serviço, o barbeiro, o dia e o horário, sem precisar esperar resposta no WhatsApp.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-ls.fgbernardes98.workers.dev/
+
+Se curtirem, ajusto com os serviços, preços, fotos e a cara de vocês. Posso mostrar como funciona em 5 minutinhos?</div>
+  <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>
+  <a class="wa" href="https://wa.me/5551993070747?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Aqui%20%C3%A9%20o%20Felipe%2C%20sou%20desenvolvedor%20aqui%20da%20regi%C3%A3o%20de%20Porto%20Alegre.%0A%0AVi%20que%20a%20Barbearia%20LS%20ainda%20n%C3%A3o%20tem%20site%20pr%C3%B3prio%2C%20ent%C3%A3o%20montei%20uma%20demonstra%C3%A7%C3%A3o%20de%20como%20ficaria%20um%20site%20de%20voc%C3%AAs%2C%20j%C3%A1%20com%20agendamento%20online%3A%20o%20cliente%20escolhe%20o%20servi%C3%A7o%2C%20o%20barbeiro%2C%20o%20dia%20e%20o%20hor%C3%A1rio%2C%20sem%20precisar%20esperar%20resposta%20no%20WhatsApp.%0A%0AD%C3%A1%20uma%20olhada%20%28abre%20melhor%20no%20celular%29%3A%0Ahttps%3A//barbearia-ls.fgbernardes98.workers.dev/%0A%0ASe%20curtirem%2C%20ajusto%20com%20os%20servi%C3%A7os%2C%20pre%C3%A7os%2C%20fotos%20e%20a%20cara%20de%20voc%C3%AAs.%20Posso%20mostrar%20como%20funciona%20em%205%20minutinhos%3F" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <a class="site" href="https://barbearia-ls.fgbernardes98.workers.dev/" target="_blank" rel="noopener">Ver site</a></div>
+</article>
+<article class="card">
+  <header><div><h2>Barbearia Paraná</h2><p>Porto Alegre · WhatsApp (51) 9 9419-2211</p></div>
+  <span class="tag">Já usa agendamento</span></header>
+  
+  <div class="msg">Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.
+
+Vi que vocês já usam agendamento online e montei uma demonstração de um site próprio da Barbearia Paraná, com a identidade de vocês: serviços com fotos, localização e agendamento direto no site, pra quem procura vocês no Google cair num lugar com a cara da barbearia.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-parana.fgbernardes98.workers.dev/
+
+Se curtirem, ajusto com os serviços, preços e fotos de vocês, e dá pra manter o app que já usam. Posso mostrar como funciona em 5 minutinhos?</div>
+  <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>
+  <a class="wa" href="https://wa.me/5551994192211?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Aqui%20%C3%A9%20o%20Felipe%2C%20sou%20desenvolvedor%20aqui%20da%20regi%C3%A3o%20de%20Porto%20Alegre.%0A%0AVi%20que%20voc%C3%AAs%20j%C3%A1%20usam%20agendamento%20online%20e%20montei%20uma%20demonstra%C3%A7%C3%A3o%20de%20um%20site%20pr%C3%B3prio%20da%20Barbearia%20Paran%C3%A1%2C%20com%20a%20identidade%20de%20voc%C3%AAs%3A%20servi%C3%A7os%20com%20fotos%2C%20localiza%C3%A7%C3%A3o%20e%20agendamento%20direto%20no%20site%2C%20pra%20quem%20procura%20voc%C3%AAs%20no%20Google%20cair%20num%20lugar%20com%20a%20cara%20da%20barbearia.%0A%0AD%C3%A1%20uma%20olhada%20%28abre%20melhor%20no%20celular%29%3A%0Ahttps%3A//barbearia-parana.fgbernardes98.workers.dev/%0A%0ASe%20curtirem%2C%20ajusto%20com%20os%20servi%C3%A7os%2C%20pre%C3%A7os%20e%20fotos%20de%20voc%C3%AAs%2C%20e%20d%C3%A1%20pra%20manter%20o%20app%20que%20j%C3%A1%20usam.%20Posso%20mostrar%20como%20funciona%20em%205%20minutinhos%3F" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <a class="site" href="https://barbearia-parana.fgbernardes98.workers.dev/" target="_blank" rel="noopener">Ver site</a></div>
+</article>
+<article class="card">
+  <header><div><h2>Barbearia Saldanha</h2><p>Porto Alegre · WhatsApp (51) 9 9614-7348</p></div>
+  <span class="tag">Sem site</span></header>
+  
+  <div class="msg">Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.
+
+Vi que a Barbearia Saldanha ainda não tem site próprio, então montei uma demonstração de como ficaria um site de vocês, já com agendamento online: o cliente escolhe o serviço, o barbeiro, o dia e o horário, sem precisar esperar resposta no WhatsApp.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-saldanha.fgbernardes98.workers.dev/
+
+Se curtirem, ajusto com os serviços, preços, fotos e a cara de vocês. Posso mostrar como funciona em 5 minutinhos?</div>
+  <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>
+  <a class="wa" href="https://wa.me/5551996147348?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Aqui%20%C3%A9%20o%20Felipe%2C%20sou%20desenvolvedor%20aqui%20da%20regi%C3%A3o%20de%20Porto%20Alegre.%0A%0AVi%20que%20a%20Barbearia%20Saldanha%20ainda%20n%C3%A3o%20tem%20site%20pr%C3%B3prio%2C%20ent%C3%A3o%20montei%20uma%20demonstra%C3%A7%C3%A3o%20de%20como%20ficaria%20um%20site%20de%20voc%C3%AAs%2C%20j%C3%A1%20com%20agendamento%20online%3A%20o%20cliente%20escolhe%20o%20servi%C3%A7o%2C%20o%20barbeiro%2C%20o%20dia%20e%20o%20hor%C3%A1rio%2C%20sem%20precisar%20esperar%20resposta%20no%20WhatsApp.%0A%0AD%C3%A1%20uma%20olhada%20%28abre%20melhor%20no%20celular%29%3A%0Ahttps%3A//barbearia-saldanha.fgbernardes98.workers.dev/%0A%0ASe%20curtirem%2C%20ajusto%20com%20os%20servi%C3%A7os%2C%20pre%C3%A7os%2C%20fotos%20e%20a%20cara%20de%20voc%C3%AAs.%20Posso%20mostrar%20como%20funciona%20em%205%20minutinhos%3F" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <a class="site" href="https://barbearia-saldanha.fgbernardes98.workers.dev/" target="_blank" rel="noopener">Ver site</a></div>
+</article>
+<article class="card">
+  <header><div><h2>Marcos Barbearia</h2><p>Porto Alegre · Partenon · WhatsApp (51) 9 8240-4664</p></div>
+  <span class="tag">Sem site</span></header>
+  
+  <div class="msg">Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.
+
+Vi que a Marcos Barbearia ainda não tem site próprio, então montei uma demonstração de como ficaria um site de vocês, já com agendamento online: o cliente escolhe o serviço, o barbeiro, o dia e o horário, sem precisar esperar resposta no WhatsApp.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-marcos.fgbernardes98.workers.dev/
+
+Se curtirem, ajusto com os serviços, preços, fotos e a cara de vocês. Posso mostrar como funciona em 5 minutinhos?</div>
+  <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>
+  <a class="wa" href="https://wa.me/5551982404664?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Aqui%20%C3%A9%20o%20Felipe%2C%20sou%20desenvolvedor%20aqui%20da%20regi%C3%A3o%20de%20Porto%20Alegre.%0A%0AVi%20que%20a%20Marcos%20Barbearia%20ainda%20n%C3%A3o%20tem%20site%20pr%C3%B3prio%2C%20ent%C3%A3o%20montei%20uma%20demonstra%C3%A7%C3%A3o%20de%20como%20ficaria%20um%20site%20de%20voc%C3%AAs%2C%20j%C3%A1%20com%20agendamento%20online%3A%20o%20cliente%20escolhe%20o%20servi%C3%A7o%2C%20o%20barbeiro%2C%20o%20dia%20e%20o%20hor%C3%A1rio%2C%20sem%20precisar%20esperar%20resposta%20no%20WhatsApp.%0A%0AD%C3%A1%20uma%20olhada%20%28abre%20melhor%20no%20celular%29%3A%0Ahttps%3A//barbearia-marcos.fgbernardes98.workers.dev/%0A%0ASe%20curtirem%2C%20ajusto%20com%20os%20servi%C3%A7os%2C%20pre%C3%A7os%2C%20fotos%20e%20a%20cara%20de%20voc%C3%AAs.%20Posso%20mostrar%20como%20funciona%20em%205%20minutinhos%3F" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <a class="site" href="https://barbearia-marcos.fgbernardes98.workers.dev/" target="_blank" rel="noopener">Ver site</a></div>
+</article>
+<article class="card">
+  <header><div><h2>Alex Tavares Barbearia</h2><p>Gravataí · Parada 66 · WhatsApp (51) 9 9865-8887</p></div>
+  <span class="tag">Sem site</span></header>
+  
+  <div class="msg">Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.
+
+Vi que a Alex Tavares Barbearia ainda não tem site próprio, então montei uma demonstração de como ficaria um site de vocês, já com agendamento online: o cliente escolhe o serviço, o barbeiro, o dia e o horário, sem precisar esperar resposta no WhatsApp.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-alex-tavares.fgbernardes98.workers.dev/
+
+Se curtirem, ajusto com os serviços, preços, fotos e a cara de vocês. Posso mostrar como funciona em 5 minutinhos?</div>
+  <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>
+  <a class="wa" href="https://wa.me/5551998658887?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Aqui%20%C3%A9%20o%20Felipe%2C%20sou%20desenvolvedor%20aqui%20da%20regi%C3%A3o%20de%20Porto%20Alegre.%0A%0AVi%20que%20a%20Alex%20Tavares%20Barbearia%20ainda%20n%C3%A3o%20tem%20site%20pr%C3%B3prio%2C%20ent%C3%A3o%20montei%20uma%20demonstra%C3%A7%C3%A3o%20de%20como%20ficaria%20um%20site%20de%20voc%C3%AAs%2C%20j%C3%A1%20com%20agendamento%20online%3A%20o%20cliente%20escolhe%20o%20servi%C3%A7o%2C%20o%20barbeiro%2C%20o%20dia%20e%20o%20hor%C3%A1rio%2C%20sem%20precisar%20esperar%20resposta%20no%20WhatsApp.%0A%0AD%C3%A1%20uma%20olhada%20%28abre%20melhor%20no%20celular%29%3A%0Ahttps%3A//barbearia-alex-tavares.fgbernardes98.workers.dev/%0A%0ASe%20curtirem%2C%20ajusto%20com%20os%20servi%C3%A7os%2C%20pre%C3%A7os%2C%20fotos%20e%20a%20cara%20de%20voc%C3%AAs.%20Posso%20mostrar%20como%20funciona%20em%205%20minutinhos%3F" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <a class="site" href="https://barbearia-alex-tavares.fgbernardes98.workers.dev/" target="_blank" rel="noopener">Ver site</a></div>
+</article>
+<article class="card">
+  <header><div><h2>Barbearia Mamute</h2><p>Gravataí · Salgado Filho · WhatsApp (51) 9 8525-3484</p></div>
+  <span class="tag">Já usa agendamento</span></header>
+  
+  <div class="msg">Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.
+
+Vi que vocês já usam agendamento online e montei uma demonstração de um site próprio da Barbearia Mamute, com a identidade de vocês: serviços com fotos, localização e agendamento direto no site, pra quem procura vocês no Google cair num lugar com a cara da barbearia.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-mamute.fgbernardes98.workers.dev/
+
+Se curtirem, ajusto com os serviços, preços e fotos de vocês, e dá pra manter o app que já usam. Posso mostrar como funciona em 5 minutinhos?</div>
+  <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>
+  <a class="wa" href="https://wa.me/5551985253484?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Aqui%20%C3%A9%20o%20Felipe%2C%20sou%20desenvolvedor%20aqui%20da%20regi%C3%A3o%20de%20Porto%20Alegre.%0A%0AVi%20que%20voc%C3%AAs%20j%C3%A1%20usam%20agendamento%20online%20e%20montei%20uma%20demonstra%C3%A7%C3%A3o%20de%20um%20site%20pr%C3%B3prio%20da%20Barbearia%20Mamute%2C%20com%20a%20identidade%20de%20voc%C3%AAs%3A%20servi%C3%A7os%20com%20fotos%2C%20localiza%C3%A7%C3%A3o%20e%20agendamento%20direto%20no%20site%2C%20pra%20quem%20procura%20voc%C3%AAs%20no%20Google%20cair%20num%20lugar%20com%20a%20cara%20da%20barbearia.%0A%0AD%C3%A1%20uma%20olhada%20%28abre%20melhor%20no%20celular%29%3A%0Ahttps%3A//barbearia-mamute.fgbernardes98.workers.dev/%0A%0ASe%20curtirem%2C%20ajusto%20com%20os%20servi%C3%A7os%2C%20pre%C3%A7os%20e%20fotos%20de%20voc%C3%AAs%2C%20e%20d%C3%A1%20pra%20manter%20o%20app%20que%20j%C3%A1%20usam.%20Posso%20mostrar%20como%20funciona%20em%205%20minutinhos%3F" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <a class="site" href="https://barbearia-mamute.fgbernardes98.workers.dev/" target="_blank" rel="noopener">Ver site</a></div>
+</article>
+<article class="card">
+  <header><div><h2>Barbearia do Bibi</h2><p>Canoas · Mathias Velho · WhatsApp (51) 9 9297-4961</p></div>
+  <span class="tag">Sem site</span></header>
+  
+  <div class="msg">Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.
+
+Vi que a Barbearia do Bibi ainda não tem site próprio, então montei uma demonstração de como ficaria um site de vocês, já com agendamento online: o cliente escolhe o serviço, o barbeiro, o dia e o horário, sem precisar esperar resposta no WhatsApp.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-bibi.fgbernardes98.workers.dev/
+
+Se curtirem, ajusto com os serviços, preços, fotos e a cara de vocês. Posso mostrar como funciona em 5 minutinhos?</div>
+  <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>
+  <a class="wa" href="https://wa.me/5551992974961?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Aqui%20%C3%A9%20o%20Felipe%2C%20sou%20desenvolvedor%20aqui%20da%20regi%C3%A3o%20de%20Porto%20Alegre.%0A%0AVi%20que%20a%20Barbearia%20do%20Bibi%20ainda%20n%C3%A3o%20tem%20site%20pr%C3%B3prio%2C%20ent%C3%A3o%20montei%20uma%20demonstra%C3%A7%C3%A3o%20de%20como%20ficaria%20um%20site%20de%20voc%C3%AAs%2C%20j%C3%A1%20com%20agendamento%20online%3A%20o%20cliente%20escolhe%20o%20servi%C3%A7o%2C%20o%20barbeiro%2C%20o%20dia%20e%20o%20hor%C3%A1rio%2C%20sem%20precisar%20esperar%20resposta%20no%20WhatsApp.%0A%0AD%C3%A1%20uma%20olhada%20%28abre%20melhor%20no%20celular%29%3A%0Ahttps%3A//barbearia-bibi.fgbernardes98.workers.dev/%0A%0ASe%20curtirem%2C%20ajusto%20com%20os%20servi%C3%A7os%2C%20pre%C3%A7os%2C%20fotos%20e%20a%20cara%20de%20voc%C3%AAs.%20Posso%20mostrar%20como%20funciona%20em%205%20minutinhos%3F" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <a class="site" href="https://barbearia-bibi.fgbernardes98.workers.dev/" target="_blank" rel="noopener">Ver site</a></div>
+</article>
+<article class="card">
+  <header><div><h2>Barbearia e Brechó Paraíso Nº 55</h2><p>Gravataí · Paraíso · WhatsApp (51) 9 8331-4777</p></div>
+  <span class="tag">Sem site</span></header>
+  
+  <div class="msg">Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.
+
+Vi que a Barbearia e Brechó Paraíso Nº 55 ainda não tem site próprio, então montei uma demonstração de como ficaria um site de vocês, já com agendamento online: o cliente escolhe o serviço, o barbeiro, o dia e o horário, sem precisar esperar resposta no WhatsApp.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-paraiso-55.fgbernardes98.workers.dev/
+
+Se curtirem, ajusto com os serviços, preços, fotos e a cara de vocês. Posso mostrar como funciona em 5 minutinhos?</div>
+  <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>
+  <a class="wa" href="https://wa.me/5551983314777?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Aqui%20%C3%A9%20o%20Felipe%2C%20sou%20desenvolvedor%20aqui%20da%20regi%C3%A3o%20de%20Porto%20Alegre.%0A%0AVi%20que%20a%20Barbearia%20e%20Brech%C3%B3%20Para%C3%ADso%20N%C2%BA%2055%20ainda%20n%C3%A3o%20tem%20site%20pr%C3%B3prio%2C%20ent%C3%A3o%20montei%20uma%20demonstra%C3%A7%C3%A3o%20de%20como%20ficaria%20um%20site%20de%20voc%C3%AAs%2C%20j%C3%A1%20com%20agendamento%20online%3A%20o%20cliente%20escolhe%20o%20servi%C3%A7o%2C%20o%20barbeiro%2C%20o%20dia%20e%20o%20hor%C3%A1rio%2C%20sem%20precisar%20esperar%20resposta%20no%20WhatsApp.%0A%0AD%C3%A1%20uma%20olhada%20%28abre%20melhor%20no%20celular%29%3A%0Ahttps%3A//barbearia-paraiso-55.fgbernardes98.workers.dev/%0A%0ASe%20curtirem%2C%20ajusto%20com%20os%20servi%C3%A7os%2C%20pre%C3%A7os%2C%20fotos%20e%20a%20cara%20de%20voc%C3%AAs.%20Posso%20mostrar%20como%20funciona%20em%205%20minutinhos%3F" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <a class="site" href="https://barbearia-paraiso-55.fgbernardes98.workers.dev/" target="_blank" rel="noopener">Ver site</a></div>
+</article>
+<article class="card">
+  <header><div><h2>EHB Barber Shop</h2><p>Gravataí · Moradas do Sobrado · WhatsApp (51) 9 8183-2894</p></div>
+  <span class="tag">Já usa agendamento</span></header>
+  
+  <div class="msg">Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.
+
+Vi que vocês já usam agendamento online e montei uma demonstração de um site próprio da EHB Barber Shop, com a identidade de vocês: serviços com fotos, localização e agendamento direto no site, pra quem procura vocês no Google cair num lugar com a cara da barbearia.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-ehb.fgbernardes98.workers.dev/
+
+Se curtirem, ajusto com os serviços, preços e fotos de vocês, e dá pra manter o app que já usam. Posso mostrar como funciona em 5 minutinhos?</div>
+  <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>
+  <a class="wa" href="https://wa.me/5551981832894?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Aqui%20%C3%A9%20o%20Felipe%2C%20sou%20desenvolvedor%20aqui%20da%20regi%C3%A3o%20de%20Porto%20Alegre.%0A%0AVi%20que%20voc%C3%AAs%20j%C3%A1%20usam%20agendamento%20online%20e%20montei%20uma%20demonstra%C3%A7%C3%A3o%20de%20um%20site%20pr%C3%B3prio%20da%20EHB%20Barber%20Shop%2C%20com%20a%20identidade%20de%20voc%C3%AAs%3A%20servi%C3%A7os%20com%20fotos%2C%20localiza%C3%A7%C3%A3o%20e%20agendamento%20direto%20no%20site%2C%20pra%20quem%20procura%20voc%C3%AAs%20no%20Google%20cair%20num%20lugar%20com%20a%20cara%20da%20barbearia.%0A%0AD%C3%A1%20uma%20olhada%20%28abre%20melhor%20no%20celular%29%3A%0Ahttps%3A//barbearia-ehb.fgbernardes98.workers.dev/%0A%0ASe%20curtirem%2C%20ajusto%20com%20os%20servi%C3%A7os%2C%20pre%C3%A7os%20e%20fotos%20de%20voc%C3%AAs%2C%20e%20d%C3%A1%20pra%20manter%20o%20app%20que%20j%C3%A1%20usam.%20Posso%20mostrar%20como%20funciona%20em%205%20minutinhos%3F" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <a class="site" href="https://barbearia-ehb.fgbernardes98.workers.dev/" target="_blank" rel="noopener">Ver site</a></div>
+</article>
+<article class="card">
+  <header><div><h2>Mister Rocha Barbearia</h2><p>Canoas · Mal. Rondon · WhatsApp (51) 9 9936-4443</p></div>
+  <span class="tag">Sem site</span></header>
+  
+  <div class="msg">Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.
+
+Vi que a Mister Rocha Barbearia ainda não tem site próprio, então montei uma demonstração de como ficaria um site de vocês, já com agendamento online: o cliente escolhe o serviço, o barbeiro, o dia e o horário, sem precisar esperar resposta no WhatsApp.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-mister-rocha.fgbernardes98.workers.dev/
+
+Se curtirem, ajusto com os serviços, preços, fotos e a cara de vocês. Posso mostrar como funciona em 5 minutinhos?</div>
+  <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>
+  <a class="wa" href="https://wa.me/5551999364443?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Aqui%20%C3%A9%20o%20Felipe%2C%20sou%20desenvolvedor%20aqui%20da%20regi%C3%A3o%20de%20Porto%20Alegre.%0A%0AVi%20que%20a%20Mister%20Rocha%20Barbearia%20ainda%20n%C3%A3o%20tem%20site%20pr%C3%B3prio%2C%20ent%C3%A3o%20montei%20uma%20demonstra%C3%A7%C3%A3o%20de%20como%20ficaria%20um%20site%20de%20voc%C3%AAs%2C%20j%C3%A1%20com%20agendamento%20online%3A%20o%20cliente%20escolhe%20o%20servi%C3%A7o%2C%20o%20barbeiro%2C%20o%20dia%20e%20o%20hor%C3%A1rio%2C%20sem%20precisar%20esperar%20resposta%20no%20WhatsApp.%0A%0AD%C3%A1%20uma%20olhada%20%28abre%20melhor%20no%20celular%29%3A%0Ahttps%3A//barbearia-mister-rocha.fgbernardes98.workers.dev/%0A%0ASe%20curtirem%2C%20ajusto%20com%20os%20servi%C3%A7os%2C%20pre%C3%A7os%2C%20fotos%20e%20a%20cara%20de%20voc%C3%AAs.%20Posso%20mostrar%20como%20funciona%20em%205%20minutinhos%3F" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <a class="site" href="https://barbearia-mister-rocha.fgbernardes98.workers.dev/" target="_blank" rel="noopener">Ver site</a></div>
+</article>
+<article class="card alerta">
+  <header><div><h2>Barbearia Daniel Campos</h2><p>Porto Alegre · Camaquã · WhatsApp (51) 9 9213-2715</p></div>
+  <span class="tag">Sem site</span></header>
+  <p class="aviso">⚠ Confirmar antes de enviar: Fonte trazia 8 dígitos (9213-2715); 9º dígito adicionado — confirmar.</p>
+  <div class="msg">Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.
+
+Vi que a Barbearia Daniel Campos ainda não tem site próprio, então montei uma demonstração de como ficaria um site de vocês, já com agendamento online: o cliente escolhe o serviço, o barbeiro, o dia e o horário, sem precisar esperar resposta no WhatsApp.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-daniel-campos.fgbernardes98.workers.dev/
+
+Se curtirem, ajusto com os serviços, preços, fotos e a cara de vocês. Posso mostrar como funciona em 5 minutinhos?</div>
+  <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>
+  <a class="wa" href="https://wa.me/5551992132715?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Aqui%20%C3%A9%20o%20Felipe%2C%20sou%20desenvolvedor%20aqui%20da%20regi%C3%A3o%20de%20Porto%20Alegre.%0A%0AVi%20que%20a%20Barbearia%20Daniel%20Campos%20ainda%20n%C3%A3o%20tem%20site%20pr%C3%B3prio%2C%20ent%C3%A3o%20montei%20uma%20demonstra%C3%A7%C3%A3o%20de%20como%20ficaria%20um%20site%20de%20voc%C3%AAs%2C%20j%C3%A1%20com%20agendamento%20online%3A%20o%20cliente%20escolhe%20o%20servi%C3%A7o%2C%20o%20barbeiro%2C%20o%20dia%20e%20o%20hor%C3%A1rio%2C%20sem%20precisar%20esperar%20resposta%20no%20WhatsApp.%0A%0AD%C3%A1%20uma%20olhada%20%28abre%20melhor%20no%20celular%29%3A%0Ahttps%3A//barbearia-daniel-campos.fgbernardes98.workers.dev/%0A%0ASe%20curtirem%2C%20ajusto%20com%20os%20servi%C3%A7os%2C%20pre%C3%A7os%2C%20fotos%20e%20a%20cara%20de%20voc%C3%AAs.%20Posso%20mostrar%20como%20funciona%20em%205%20minutinhos%3F" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <a class="site" href="https://barbearia-daniel-campos.fgbernardes98.workers.dev/" target="_blank" rel="noopener">Ver site</a></div>
+</article>
+<article class="card alerta">
+  <header><div><h2>Barbearia Nove Três Quartos</h2><p>Porto Alegre · Centro Histórico · WhatsApp (51) 9 9018-7305</p></div>
+  <span class="tag">Sem site</span></header>
+  <p class="aviso">⚠ Confirmar antes de enviar: Perfil @barbershop934 (Barber Shop 9 3/4) tem WhatsApp DDD 11 e endereço R. Prof. João Machado, 586 — confirmar se é a mesma barbearia antes de enviar.</p>
+  <div class="msg">Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.
+
+Vi que a Barbearia Nove Três Quartos ainda não tem site próprio, então montei uma demonstração de como ficaria um site de vocês, já com agendamento online: o cliente escolhe o serviço, o barbeiro, o dia e o horário, sem precisar esperar resposta no WhatsApp.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-nove-tres-quartos.fgbernardes98.workers.dev/
+
+Se curtirem, ajusto com os serviços, preços, fotos e a cara de vocês. Posso mostrar como funciona em 5 minutinhos?</div>
+  <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>
+  <a class="wa" href="https://wa.me/5551990187305?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Aqui%20%C3%A9%20o%20Felipe%2C%20sou%20desenvolvedor%20aqui%20da%20regi%C3%A3o%20de%20Porto%20Alegre.%0A%0AVi%20que%20a%20Barbearia%20Nove%20Tr%C3%AAs%20Quartos%20ainda%20n%C3%A3o%20tem%20site%20pr%C3%B3prio%2C%20ent%C3%A3o%20montei%20uma%20demonstra%C3%A7%C3%A3o%20de%20como%20ficaria%20um%20site%20de%20voc%C3%AAs%2C%20j%C3%A1%20com%20agendamento%20online%3A%20o%20cliente%20escolhe%20o%20servi%C3%A7o%2C%20o%20barbeiro%2C%20o%20dia%20e%20o%20hor%C3%A1rio%2C%20sem%20precisar%20esperar%20resposta%20no%20WhatsApp.%0A%0AD%C3%A1%20uma%20olhada%20%28abre%20melhor%20no%20celular%29%3A%0Ahttps%3A//barbearia-nove-tres-quartos.fgbernardes98.workers.dev/%0A%0ASe%20curtirem%2C%20ajusto%20com%20os%20servi%C3%A7os%2C%20pre%C3%A7os%2C%20fotos%20e%20a%20cara%20de%20voc%C3%AAs.%20Posso%20mostrar%20como%20funciona%20em%205%20minutinhos%3F" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <a class="site" href="https://barbearia-nove-tres-quartos.fgbernardes98.workers.dev/" target="_blank" rel="noopener">Ver site</a></div>
+</article>
+<article class="card alerta">
+  <header><div><h2>Los Angelo&#x27;s Barber</h2><p>Porto Alegre · WhatsApp (51) 9 9653-9334</p></div>
+  <span class="tag">Sem site</span></header>
+  <p class="aviso">⚠ Confirmar antes de enviar: Endereço atualizado pela bio (CEP 90870-070). Fontes divergem no número; barbearia familiar de 2 irmãos.</p>
+  <div class="msg">Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.
+
+Vi que a Los Angelo&#x27;s Barber ainda não tem site próprio, então montei uma demonstração de como ficaria um site de vocês, já com agendamento online: o cliente escolhe o serviço, o barbeiro, o dia e o horário, sem precisar esperar resposta no WhatsApp.
+
+Dá uma olhada (abre melhor no celular):
+https://los-angelos-barber.fgbernardes98.workers.dev/
+
+Se curtirem, ajusto com os serviços, preços, fotos e a cara de vocês. Posso mostrar como funciona em 5 minutinhos?</div>
+  <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>
+  <a class="wa" href="https://wa.me/5551996539334?text=Ol%C3%A1%2C%20tudo%20bem%3F%20Aqui%20%C3%A9%20o%20Felipe%2C%20sou%20desenvolvedor%20aqui%20da%20regi%C3%A3o%20de%20Porto%20Alegre.%0A%0AVi%20que%20a%20Los%20Angelo%27s%20Barber%20ainda%20n%C3%A3o%20tem%20site%20pr%C3%B3prio%2C%20ent%C3%A3o%20montei%20uma%20demonstra%C3%A7%C3%A3o%20de%20como%20ficaria%20um%20site%20de%20voc%C3%AAs%2C%20j%C3%A1%20com%20agendamento%20online%3A%20o%20cliente%20escolhe%20o%20servi%C3%A7o%2C%20o%20barbeiro%2C%20o%20dia%20e%20o%20hor%C3%A1rio%2C%20sem%20precisar%20esperar%20resposta%20no%20WhatsApp.%0A%0AD%C3%A1%20uma%20olhada%20%28abre%20melhor%20no%20celular%29%3A%0Ahttps%3A//los-angelos-barber.fgbernardes98.workers.dev/%0A%0ASe%20curtirem%2C%20ajusto%20com%20os%20servi%C3%A7os%2C%20pre%C3%A7os%2C%20fotos%20e%20a%20cara%20de%20voc%C3%AAs.%20Posso%20mostrar%20como%20funciona%20em%205%20minutinhos%3F" target="_blank" rel="noopener">Abrir no WhatsApp</a>
+  <a class="site" href="https://los-angelos-barber.fgbernardes98.workers.dev/" target="_blank" rel="noopener">Ver site</a></div>
+</article>
+</main>
+<script>
+document.querySelectorAll('.copiar').forEach(function(btn){btn.addEventListener('click',function(){
+  var t=btn.closest('.card').querySelector('.msg').innerText;
+  function ok(){btn.textContent='Copiado ✓';btn.classList.add('ok');setTimeout(function(){btn.textContent='Copiar mensagem';btn.classList.remove('ok')},2000)}
+  function alt(){var a=document.createElement('textarea');a.value=t;document.body.appendChild(a);a.select();try{document.execCommand('copy');ok()}catch(e){}a.remove()}
+  if(navigator.clipboard&&window.isSecureContext){navigator.clipboard.writeText(t).then(ok,alt)}else{alt()}
+})});
+</script></body></html>
