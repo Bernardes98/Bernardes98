@@ -18,24 +18,21 @@ if not BASE.endswith("/"):
     BASE += "/"
 
 MENSAGEM = (
-    "Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.\n\n"
-    "Vi que a {nome} ainda não tem site próprio, então montei uma demonstração de como ficaria um site de vocês, "
-    "já com agendamento online: o cliente escolhe o serviço, o barbeiro, o dia e o horário, "
-    "sem precisar esperar resposta no WhatsApp.\n\n"
+    "Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.\n\n"
+    "Fiz uma demonstração de site para a {nome}, com marcação de horário direto pelo WhatsApp: "
+    "o cliente escolhe o serviço, o barbeiro, o dia e o horário, e a confirmação chega no WhatsApp de vocês.\n\n"
     "Dá uma olhada (abre melhor no celular):\n{link}\n\n"
-    "Se curtirem, ajusto com os serviços, preços, fotos e a cara de vocês. "
-    "Posso mostrar como funciona em 5 minutinhos?"
+    "Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês."
 )
 
 # para quem já usa app/link de agendamento
 MENSAGEM_APP = (
-    "Olá, tudo bem? Aqui é o Felipe, sou desenvolvedor aqui da região de Porto Alegre.\n\n"
-    "Vi que vocês já usam agendamento online e montei uma demonstração de um site próprio da {nome}, "
-    "com a identidade de vocês: serviços com fotos, localização e agendamento direto no site, "
-    "pra quem procura vocês no Google cair num lugar com a cara da barbearia.\n\n"
+    "Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.\n\n"
+    "Fiz uma demonstração de site próprio para a {nome}, com marcação de horário direto pelo WhatsApp: "
+    "o cliente escolhe o serviço, o barbeiro, o dia e o horário, e a confirmação chega no WhatsApp de vocês.\n\n"
     "Dá uma olhada (abre melhor no celular):\n{link}\n\n"
-    "Se curtirem, ajusto com os serviços, preços e fotos de vocês, e dá pra manter o app que já usam. "
-    "Posso mostrar como funciona em 5 minutinhos?"
+    "Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês, "
+    "e dá pra continuar usando o app de agendamento que já têm."
 )
 
 
