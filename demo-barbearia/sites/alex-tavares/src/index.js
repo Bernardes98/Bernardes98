@@ -113,19 +113,21 @@ async function agendar(req, env, c) {
   const agora = agoraSP();
   if (d.data < agora.data || (d.data === agora.data && ini <= agora.min)) return json({ erro: "Esse horário já passou." }, 409);
 
-  const ids = c.barbeiros.map((b) => b.id);
-  const candidatos = d.barbeiro && d.barbeiro !== "qualquer" ? [d.barbeiro] : ids;
-  if (!candidatos.length || candidatos.some((b) => !ids.includes(b))) return json({ erro: "Profissional inválido." }, 400);
+  // profissional sem lista "faz" atende todos os serviços
+  const aptos = c.barbeiros.filter((b) => !b.faz || b.faz.includes(d.servico)).map((b) => b.id);
+  const candidatos = d.barbeiro && d.barbeiro !== "qualquer" ? [d.barbeiro] : aptos;
+  if (!candidatos.length || candidatos.some((b) => !aptos.includes(b))) return json({ erro: "Profissional não atende este serviço." }, 400);
+  const obs = limpa(d.obs, 140);
 
   const novo = id(), token = id();
   for (const b of candidatos) {
     // insere só se não houver conflito com outro agendamento ou bloqueio (uma única instrução, sem corrida)
     const res = await env.DB.prepare(
-      `INSERT INTO agendamentos (id, loja, data, ini, fim, barbeiro, servico, nome, fone, token, criado)
-       SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, datetime('now')
+      `INSERT INTO agendamentos (id, loja, data, ini, fim, barbeiro, servico, nome, fone, token, obs, criado)
+       SELECT ?1, ?2, ?3, ?4, ?5, ?6, ?7, ?8, ?9, ?10, ?11, datetime('now')
        WHERE NOT EXISTS (SELECT 1 FROM agendamentos WHERE loja = ?2 AND data = ?3 AND barbeiro = ?6 AND cancelado = 0 AND ini < ?5 AND ?4 < fim)
          AND NOT EXISTS (SELECT 1 FROM bloqueios WHERE loja = ?2 AND data = ?3 AND (barbeiro IS NULL OR barbeiro = ?6) AND ini < ?5 AND ?4 < fim)`
-    ).bind(novo, c.loja, d.data, ini, fim, b, d.servico, nome, fone, token).run();
+    ).bind(novo, c.loja, d.data, ini, fim, b, d.servico, nome, fone, token, obs).run();
     if (res.meta.changes === 1) return json({ id: novo, token, barbeiro: b, data: d.data, hora: paraHora(ini) }, 201);
   }
   return json({ erro: "Esse horário acabou de ser ocupado. Escolha outro, por favor." }, 409);
@@ -141,7 +143,7 @@ async function painelAgenda(url, env, c) {
   const data = url.searchParams.get("data");
   if (!dataValida(data)) return json({ erro: "Data inválida." }, 400);
   const ag = await env.DB.prepare(
-    "SELECT id, ini, fim, barbeiro, servico, nome, fone FROM agendamentos WHERE loja = ? AND data = ? AND cancelado = 0 ORDER BY ini"
+    "SELECT id, ini, fim, barbeiro, servico, nome, fone, obs FROM agendamentos WHERE loja = ? AND data = ? AND cancelado = 0 ORDER BY ini"
   ).bind(c.loja, data).all();
   const bl = await env.DB.prepare("SELECT id, ini, fim, barbeiro, motivo FROM bloqueios WHERE loja = ? AND data = ? ORDER BY ini")
     .bind(c.loja, data).all();
@@ -171,7 +173,7 @@ async function feedIcs(url, env) {
   if (!loja || url.searchParams.get("k") !== loja.feed_key) return new Response("Não autorizado", { status: 401 });
   const hoje = agoraSP().data;
   const ag = await env.DB.prepare(
-    "SELECT id, data, ini, fim, barbeiro, servico, nome, fone FROM agendamentos WHERE loja = ? AND cancelado = 0 AND data >= date(?, '-7 days') ORDER BY data, ini"
+    "SELECT id, data, ini, fim, barbeiro, servico, nome, fone, obs FROM agendamentos WHERE loja = ? AND cancelado = 0 AND data >= date(?, '-7 days') ORDER BY data, ini"
   ).bind(c.loja, hoje).all();
   const nomeB = Object.fromEntries(c.barbeiros.map((b) => [b.id, b.nome]));
   const esc = (t) => String(t).replace(/[\\;,]/g, (x) => "\\" + x).replace(/\n/g, "\\n");
@@ -189,7 +191,7 @@ async function feedIcs(url, env) {
       "BEGIN:VEVENT", "UID:" + a.id + "@agenda", "DTSTAMP:" + carimbo,
       "DTSTART;TZID=America/Sao_Paulo:" + dt(a.data, a.ini), "DTEND;TZID=America/Sao_Paulo:" + dt(a.data, a.fim),
       "SUMMARY:" + esc(a.nome + " — " + (c.nomesServicos[a.servico] || a.servico)),
-      "DESCRIPTION:" + esc("Profissional: " + (nomeB[a.barbeiro] || a.barbeiro) + "\nWhatsApp: " + a.fone),
+      "DESCRIPTION:" + esc("Profissional: " + (nomeB[a.barbeiro] || a.barbeiro) + "\nWhatsApp: " + a.fone + (a.obs ? "\nObs.: " + a.obs : "")),
       "END:VEVENT"
     );
   }

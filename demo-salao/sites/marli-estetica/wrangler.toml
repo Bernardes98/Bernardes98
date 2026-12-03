@@ -1,0 +1,20 @@
+name = "salao-marli-estetica"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/agenda.ics"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "agendas"
+database_id = "7e81eecd-865e-4793-9f40-f8b88f33dab3"
+
+[vars]
+LOJA = "salao-marli-estetica"
+NOME = "Marli Estética e Cabeleireiros"
+SERVICOS = '{"corte": 45, "escova": 45, "coloracao": 90, "hidratacao": 40, "manicure": 80, "maquiagem": 60}'
+NOMES_SERVICOS = '{"corte": "Corte feminino", "escova": "Escova", "coloracao": "Coloração", "hidratacao": "Hidratação", "manicure": "Manicure e pedicure", "maquiagem": "Maquiagem"}'
+BARBEIROS = '[{"id": "p1", "nome": "Cabeleireira", "faz": ["corte", "escova", "coloracao", "hidratacao"]}, {"id": "p2", "nome": "Manicure", "faz": ["manicure", "maquiagem"]}]'

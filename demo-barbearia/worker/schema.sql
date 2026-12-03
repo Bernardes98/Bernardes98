@@ -17,6 +17,7 @@ CREATE TABLE IF NOT EXISTS agendamentos (
   nome TEXT NOT NULL,
   fone TEXT NOT NULL,
   token TEXT NOT NULL,         -- permite à cliente cancelar o próprio horário
+  obs TEXT,                    -- observação da cliente (cor desejada, alergia...)
   cancelado INTEGER NOT NULL DEFAULT 0,
   criado TEXT
 );
