@@ -8,18 +8,20 @@
 set -e
 cd "$(dirname "$0")"
 export CLOUDFLARE_ACCOUNT_ID=b69a06e3ea621f92aac4ead6b7b3b419
-W="npx -y wrangler@4"
+W() { npx -y wrangler@4 "$@"; }
 SENHAS=~/Momozi/Barbearias/senhas-paineis.txt
 
 # 1. banco
-ID=$($W d1 list --json 2>/dev/null | python3 -c "import json,sys;print(next((d['uuid'] for d in json.load(sys.stdin) if d['name']=='agendas'),''))")
+acha_id() { W d1 list --json 2>/dev/null | python3 -c "import json,sys;t=sys.stdin.read();i=t.find('[');d=json.loads(t[i:]) if i>=0 else [];print(next((x['uuid'] for x in d if x['name']=='agendas'),''))"; }
+ID=${D1_ID:-$(acha_id)}
 if [ -z "$ID" ]; then
-  $W d1 create agendas >/dev/null
-  ID=$($W d1 list --json | python3 -c "import json,sys;print(next(d['uuid'] for d in json.load(sys.stdin) if d['name']=='agendas'))")
+  W d1 create agendas
+  ID=$(acha_id)
 fi
+[ -n "$ID" ] || { echo "Não achei o banco 'agendas'. Rode de novo com D1_ID=<id> ./ativar-agenda.sh"; exit 1; }
 echo "Banco D1: $ID"
 python3 -c "import json;json.dump({'database_name':'agendas','database_id':'$ID'},open('data/cloudflare.json','w'))"
-$W d1 execute agendas --remote --file worker/schema.sql >/dev/null
+W d1 execute agendas --remote --file worker/schema.sql >/dev/null
 echo "Tabelas ok"
 
 # 2. senhas e chaves (só para quem ainda não tem)
@@ -41,7 +43,7 @@ if novas:
     with open(arq, "a", encoding="utf-8") as f:
         f.write("\n".join(novas) + "\n")
 PY
-if [ -s /tmp/lojas.sql ]; then $W d1 execute agendas --remote --file /tmp/lojas.sql >/dev/null; fi
+if [ -s /tmp/lojas.sql ]; then W d1 execute agendas --remote --file /tmp/lojas.sql >/dev/null; fi
 rm -f /tmp/lojas.sql
 chmod 600 "$SENHAS"
 echo "Senhas dos painéis em $SENHAS"
@@ -50,7 +52,7 @@ echo "Senhas dos painéis em $SENHAS"
 python3 gerar_sites.py >/dev/null
 for d in sites/*/; do
   slug=$(basename "$d")
-  if $W deploy --config "${d}wrangler.toml" >/tmp/deploy.log 2>&1; then
+  if W deploy --config "${d}wrangler.toml" >/tmp/deploy.log 2>&1; then
     echo "$slug ok"
   else
     echo "$slug FALHOU:"; grep -E "ERROR" /tmp/deploy.log | head -3
