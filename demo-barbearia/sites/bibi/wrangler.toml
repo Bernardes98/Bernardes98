@@ -10,7 +10,7 @@ run_worker_first = ["/api/*", "/agenda.ics"]
 [[d1_databases]]
 binding = "DB"
 database_name = "agendas"
-database_id = "00000000-0000-0000-0000-000000000000"
+database_id = "7e81eecd-865e-4793-9f40-f8b88f33dab3"
 
 [vars]
 LOJA = "bibi"
