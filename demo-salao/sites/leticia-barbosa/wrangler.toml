@@ -1,0 +1,20 @@
+name = "salao-leticia-barbosa"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/agenda.ics"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "agendas"
+database_id = "7e81eecd-865e-4793-9f40-f8b88f33dab3"
+
+[vars]
+LOJA = "salao-leticia-barbosa"
+NOME = "Leticia Barbosa Studio"
+SERVICOS = '{"alongamento": 120, "reconstrucao": 120, "blindagem": 60, "gel": 60, "maos": 45, "pes": 50}'
+NOMES_SERVICOS = '{"alongamento": "Alongamento", "reconstrucao": "Reconstrução de unha roída", "blindagem": "Blindagem", "gel": "Esmaltação em gel", "maos": "Manicure", "pes": "Pedicure"}'
+BARBEIROS = '[{"id": "leticia", "nome": "Leticia Barbosa"}]'

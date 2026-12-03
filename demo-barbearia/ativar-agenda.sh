@@ -22,6 +22,8 @@ fi
 echo "Banco D1: $ID"
 python3 -c "import json;json.dump({'database_name':'agendas','database_id':'$ID'},open('data/cloudflare.json','w'))"
 W d1 execute agendas --remote --file worker/schema.sql >/dev/null
+# coluna de observação (bancos antigos); se já existir, o erro é ignorado
+W d1 execute agendas --remote --file worker/migracao-001-obs.sql >/dev/null 2>&1 || true
 echo "Tabelas ok"
 
 # 2. senhas e chaves (só para quem ainda não tem)

@@ -1,7 +1,7 @@
 (function () {
   'use strict';
 
-  // ---------- Barbearia (personalizada via ?b=slug) ----------
+  // ---------- Estabelecimento (dados em config.js; tipo: barbearia | salao | unhas) ----------
   var params = new URLSearchParams(location.search);
   var slug = params.get('b') || '';
   var lista = window.BARBEARIAS || [];
@@ -9,23 +9,70 @@
     slug: 'demo', nome: 'Barbearia Modelo', cidade: 'Porto Alegre', bairro: 'Centro', endereco: '', whatsapp: ''
   };
 
-  var SERVICOS = info.servicos || [
-    { id: 'corte', nome: 'Corte', preco: 45, min: 30, desc: 'Corte na tesoura ou máquina, pensado para o formato do seu rosto.' },
-    { id: 'barba', nome: 'Barba', preco: 35, min: 30, desc: 'Toalha quente, navalha e produtos que hidratam a pele.' },
-    { id: 'combo', nome: 'Corte + Barba', preco: 70, min: 60, desc: 'O combo completo para sair renovado, com preço especial.' },
-    { id: 'degrade', nome: 'Degradê na navalha', preco: 50, min: 40, desc: 'Transição suave e acabamento na navalha, do jeito que está na moda.' },
-    { id: 'sobrancelha', nome: 'Sobrancelha', preco: 15, min: 15, desc: 'Limpeza e alinhamento na navalha para um olhar marcante.' },
-    { id: 'pigmentacao', nome: 'Pigmentação', preco: 40, min: 30, desc: 'Preenche falhas no cabelo e na barba com aspecto natural.' }
-  ];
-  var BARBEIROS = info.barbeiros || [
-    { id: 'qualquer', nome: 'Sem preferência', desc: 'primeiro livre' },
-    { id: 'b1', nome: 'Barbeiro 1', desc: 'corte e degradê' },
-    { id: 'b2', nome: 'Barbeiro 2', desc: 'barba e navalha' }
-  ];
-  var ICONES = { corte: 'tesoura', barba: 'navalha', combo: 'bigode', degrade: 'pente', sobrancelha: 'navalha', pigmentacao: 'tesoura' };
-  // Fotos gratuitas do Unsplash (licença Unsplash) para cada serviço
-  var FOTOS = { corte: '1622286342621-4bd786c2447c', barba: '1532710093739-9470acff878f', combo: '1596728325488-58c87691e9af', degrade: '1593702275687-f8b402bf1fb5', sobrancelha: '1599351431202-1e0f0137899a', pigmentacao: '1567894340315-735d7c361db0' };
-  function foto(id) { return 'https://images.unsplash.com/photo-' + (FOTOS[id] || FOTOS.corte) + '?w=800&q=65&auto=format&fit=crop'; }
+  // Serviços, equipe, ícones e fotos padrão de cada tipo de negócio.
+  // Fotos gratuitas do Unsplash (licença Unsplash). Profissional com "faz" só atende aqueles serviços.
+  var PADRAO = {
+    barbearia: {
+      servicos: [
+        { id: 'corte', nome: 'Corte', preco: 45, min: 30, desc: 'Corte na tesoura ou máquina, pensado para o formato do seu rosto.' },
+        { id: 'barba', nome: 'Barba', preco: 35, min: 30, desc: 'Toalha quente, navalha e produtos que hidratam a pele.' },
+        { id: 'combo', nome: 'Corte + Barba', preco: 70, min: 60, desc: 'O combo completo para sair renovado, com preço especial.' },
+        { id: 'degrade', nome: 'Degradê na navalha', preco: 50, min: 40, desc: 'Transição suave e acabamento na navalha, do jeito que está na moda.' },
+        { id: 'sobrancelha', nome: 'Sobrancelha', preco: 15, min: 15, desc: 'Limpeza e alinhamento na navalha para um olhar marcante.' },
+        { id: 'pigmentacao', nome: 'Pigmentação', preco: 40, min: 30, desc: 'Preenche falhas no cabelo e na barba com aspecto natural.' }
+      ],
+      equipe: [
+        { id: 'qualquer', nome: 'Sem preferência', desc: 'primeiro livre' },
+        { id: 'b1', nome: 'Barbeiro 1', desc: 'corte e degradê' },
+        { id: 'b2', nome: 'Barbeiro 2', desc: 'barba e navalha' }
+      ],
+      icones: { corte: 'tesoura', barba: 'navalha', combo: 'bigode', degrade: 'pente', sobrancelha: 'navalha', pigmentacao: 'tesoura' },
+      fotos: { corte: '1622286342621-4bd786c2447c', barba: '1532710093739-9470acff878f', combo: '1596728325488-58c87691e9af', degrade: '1593702275687-f8b402bf1fb5', sobrancelha: '1599351431202-1e0f0137899a', pigmentacao: '1567894340315-735d7c361db0' }
+    },
+    unhas: {
+      servicos: [
+        { id: 'maos', nome: 'Manicure', preco: 35, min: 45, desc: 'Cutilagem caprichada e esmaltação tradicional com acabamento impecável.' },
+        { id: 'pes', nome: 'Pedicure', preco: 40, min: 50, desc: 'Pés cuidados, hidratados e com esmaltação que dura.' },
+        { id: 'combo', nome: 'Mãos + Pés', preco: 70, min: 90, desc: 'O combo completo com preço especial.' },
+        { id: 'gel', nome: 'Esmaltação em gel', preco: 60, min: 60, desc: 'Brilho intenso e duração de até 3 semanas, sem lascar.' },
+        { id: 'alongamento', nome: 'Alongamento', preco: 140, min: 120, desc: 'Fibra de vidro ou gel, no formato e tamanho que você quiser.' },
+        { id: 'nailart', nome: 'Nail art', preco: 15, min: 20, desc: 'Decoração por unha: francesinha, desenhos, pedrarias e efeitos.' }
+      ],
+      equipe: [
+        { id: 'qualquer', nome: 'Sem preferência', desc: 'primeira livre' },
+        { id: 'p1', nome: 'Profissional 1', desc: 'alongamento e gel' },
+        { id: 'p2', nome: 'Profissional 2', desc: 'mãos e pés' }
+      ],
+      icones: { maos: 'esmalte', pes: 'flor', combo: 'flor', gel: 'esmalte', alongamento: 'pincel', nailart: 'pincel', blindagem: 'esmalte', reconstrucao: 'pincel' },
+      fotos: { maos: '1457972729786-0411a3b2b626', pes: '1519415510236-718bdfcd89c8', combo: '1610992015732-2449b76344bc', gel: '1607779097040-26e80aa78e66', alongamento: '1604654894610-df63bc536371', nailart: '1519014816548-bf5fe059798b', blindagem: '1632345031435-8727f6897d53', reconstrucao: '1610992015732-2449b76344bc' }
+    },
+    salao: {
+      servicos: [
+        { id: 'corte', nome: 'Corte feminino', preco: 70, min: 45, desc: 'Corte pensado para o seu rosto e o seu estilo, com finalização.' },
+        { id: 'escova', nome: 'Escova', preco: 50, min: 45, desc: 'Lisa, modelada ou com movimento, para sair pronta para qualquer ocasião.' },
+        { id: 'coloracao', nome: 'Coloração', preco: 120, min: 90, desc: 'Cobertura de brancos ou mudança de cor, com produtos profissionais.' },
+        { id: 'hidratacao', nome: 'Hidratação', preco: 60, min: 40, desc: 'Tratamento que devolve brilho, maciez e vida aos fios.' },
+        { id: 'manicure', nome: 'Manicure e pedicure', preco: 65, min: 80, desc: 'Mãos e pés caprichados, com esmaltação que dura.' },
+        { id: 'maquiagem', nome: 'Maquiagem', preco: 90, min: 60, desc: 'Make para festas, eventos e ensaios, do natural ao glam.' }
+      ],
+      equipe: [
+        { id: 'qualquer', nome: 'Sem preferência', desc: 'primeira livre' },
+        { id: 'p1', nome: 'Cabeleireira', desc: 'corte, cor e escova', faz: ['corte', 'escova', 'coloracao', 'hidratacao'] },
+        { id: 'p2', nome: 'Manicure', desc: 'mãos, pés e make', faz: ['manicure', 'maquiagem'] }
+      ],
+      icones: { corte: 'tesoura', escova: 'secador', coloracao: 'pincel', hidratacao: 'flor', manicure: 'esmalte', maquiagem: 'pincel' },
+      fotos: { corte: '1562322140-8baeececf3df', escova: '1580618672591-eb180b1a973f', coloracao: '1522337360788-8b13dee7a37e', hidratacao: '1515377905703-c4788e51af15', manicure: '1632345031435-8727f6897d53', maquiagem: '1487412947147-5cebf100ffc2' }
+    }
+  };
+  var base = PADRAO[info.tipo] || PADRAO.barbearia;
+  var SERVICOS = info.servicos || base.servicos;
+  var BARBEIROS = info.barbeiros || info.profissionais || base.equipe;
+  var ICONES = base.icones;
+  var FOTOS = base.fotos;
+  var fotoPadrao = FOTOS[Object.keys(FOTOS)[0]];
+  function foto(id) { return 'https://images.unsplash.com/photo-' + (FOTOS[id] || fotoPadrao) + '?w=800&q=65&auto=format&fit=crop'; }
+  // profissional sem lista "faz" atende todos os serviços
+  function faz(b, servico) { return !servico || !b.faz || b.faz.indexOf(servico) >= 0; }
 
   // animação de entrada ao rolar a página
   var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) {
@@ -115,12 +162,17 @@
     if (ini < ALMOCO[1] && ALMOCO[0] < fim) return false;
     var agora = new Date();
     if (di === iso(agora) && ini <= agora.getHours() * 60 + agora.getMinutes()) return false;
-    var alvo = sel.barbeiro === 'qualquer' ? PROFS : PROFS.filter(function (b) { return b.id === sel.barbeiro; });
+    var alvo = PROFS.filter(function (b) { return (sel.barbeiro === 'qualquer' || b.id === sel.barbeiro) && faz(b, sel.servico); });
     return alvo.some(function (b) { return profLivre(dia, b.id, ini, fim); });
   }
 
   // ---------- Estado ----------
-  var sel = { servico: null, barbeiro: 'qualquer', data: null, hora: null };
+  var sel = { servico: null, barbeiro: PROFS.length === 1 ? PROFS[0].id : 'qualquer', data: null, hora: null };
+  if (PROFS.length === 1) {
+    var passoProf = $('#chipsBarbeiro').closest('.passo');
+    passoProf.hidden = true;
+    document.querySelectorAll('#formAgenda .passo:not([hidden]) h3 span').forEach(function (sp, i) { sp.textContent = i + 1; });
+  }
 
   function botao(cls, html, pressed, onClick, disabled) {
     var b = document.createElement('button');
@@ -142,13 +194,18 @@
     if (io) observar();
     var c = $('#chipsServico'); c.innerHTML = '';
     SERVICOS.forEach(function (s) {
-      c.appendChild(botao('chip', s.nome + '<small>' + brl(s.preco) + '</small>', sel.servico === s.id, function () { sel.servico = s.id; sel.hora = null; render(); }));
+      c.appendChild(botao('chip', s.nome + '<small>' + brl(s.preco) + '</small>', sel.servico === s.id, function () {
+        sel.servico = s.id;
+        var atual = BARBEIROS.find(function (b) { return b.id === sel.barbeiro; });
+        if (atual && !faz(atual, s.id)) sel.barbeiro = PROFS.length === 1 ? PROFS[0].id : 'qualquer';
+        sel.hora = null; render();
+      }));
     });
   }
   function renderBarbeiros() {
     var c = $('#chipsBarbeiro'); c.innerHTML = '';
     BARBEIROS.forEach(function (b) {
-      c.appendChild(botao('chip', b.nome + '<small>' + b.desc + '</small>', sel.barbeiro === b.id, function () { sel.barbeiro = b.id; sel.hora = null; render(); }));
+      c.appendChild(botao('chip', b.nome + '<small>' + (b.desc || '') + '</small>', sel.barbeiro === b.id, function () { sel.barbeiro = b.id; sel.hora = null; render(); }, !faz(b, sel.servico)));
     });
   }
   function botaoDia(d, ativo, onClick) {
@@ -220,13 +277,18 @@
 
     var botaoEnviar = $('#formAgenda button[type=submit]');
     enviando = true; botaoEnviar.disabled = true; botaoEnviar.textContent = 'Confirmando…';
-    api('POST', '/api/agendamentos', { servico: sel.servico, barbeiro: sel.barbeiro, data: sel.data, hora: sel.hora, nome: nome, fone: fone })
+    var campoObs = $('#cliObs'), obs = campoObs ? campoObs.value.trim() : '';
+    api('POST', '/api/agendamentos', { servico: sel.servico, barbeiro: sel.barbeiro, data: sel.data, hora: sel.hora, nome: nome, fone: fone, obs: obs })
       .then(function (r) {
         meus.push({ id: r.id, token: r.token, data: r.data, hora: r.hora, servico: sel.servico, barbeiro: r.barbeiro });
         salvar(meus);
         var txt = nomeServ(sel.servico) + ' com ' + nomeProf(r.barbeiro) + ' — ' + fmtData(r.data) + ' às ' + r.hora + '.';
         $('#modalTexto').textContent = txt;
-        $('#modalWhats').href = whatsBase + '?text=' + encodeURIComponent('Olá! Agendei pelo site: ' + txt + ' Nome: ' + nome + '.');
+        var s = SERVICOS.find(function (x) { return x.id === sel.servico; });
+        var linhas = ['Olá! Agendei pelo site:', '', '*Serviço:* ' + s.nome + ' (' + brl(s.preco) + ')', '*Profissional:* ' + nomeProf(r.barbeiro),
+          '*Dia:* ' + fmtData(r.data) + ' às ' + r.hora, '*Nome:* ' + nome];
+        if (obs) linhas.push('*Observação:* ' + obs);
+        $('#modalWhats').href = whatsBase + '?text=' + encodeURIComponent(linhas.join('\n'));
         $('#modal').hidden = false;
         sel.hora = null;
       }, function (err) {
@@ -287,7 +349,7 @@
     api('GET', '/api/painel/agenda?data=' + painelData, null, pin).then(function (j) {
       var itens = j.agendamentos.map(function (a) {
         return { ini: a.ini, html: '<div class="item"><div><div class="quando">' + hhmm(a.ini) + '–' + hhmm(a.fim) + ' · ' + esc(a.nome) + '</div><div class="det">' +
-          esc(nomeServ(a.servico)) + ' · ' + esc(nomeProf(a.barbeiro)) + ' · <a href="https://wa.me/55' + esc(a.fone.replace(/^55/, '')) + '" target="_blank" rel="noopener">WhatsApp</a></div></div>' +
+          esc(nomeServ(a.servico)) + ' · ' + esc(nomeProf(a.barbeiro)) + (a.obs ? ' · <em>' + esc(a.obs) + '</em>' : '') + ' · <a href="https://wa.me/55' + esc(a.fone.replace(/^55/, '')) + '" target="_blank" rel="noopener">WhatsApp</a></div></div>' +
           '<button type="button" data-tipo="agendamentos" data-id="' + a.id + '">Cancelar</button></div>' };
       }).concat(j.bloqueios.map(function (x) {
         var quando = x.ini === 0 && x.fim === 1440 ? 'Dia inteiro' : hhmm(x.ini) + '–' + hhmm(x.fim);

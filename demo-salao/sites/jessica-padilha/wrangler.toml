@@ -1,0 +1,20 @@
+name = "salao-jessica-padilha"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/agenda.ics"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "agendas"
+database_id = "7e81eecd-865e-4793-9f40-f8b88f33dab3"
+
+[vars]
+LOJA = "salao-jessica-padilha"
+NOME = "Jessica S Padilha Manicure"
+SERVICOS = '{"maos": 45, "pes": 50, "combo": 90, "gel": 60, "alongamento": 120, "nailart": 20}'
+NOMES_SERVICOS = '{"maos": "Manicure", "pes": "Pedicure", "combo": "Mãos + Pés", "gel": "Esmaltação em gel", "alongamento": "Alongamento", "nailart": "Nail art"}'
+BARBEIROS = '[{"id": "p1", "nome": "Profissional 1"}, {"id": "p2", "nome": "Profissional 2"}]'
