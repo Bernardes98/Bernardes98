@@ -1,0 +1,58 @@
+#!/bin/zsh
+# Ativa a agenda compartilhada no Cloudflare e publica todos os sites.
+# Rode no Mac, dentro de ~/Momozi/Barbearias/repo/demo-barbearia:   ./ativar-agenda.sh
+# - cria (ou reaproveita) o banco D1 "agendas" e aplica as tabelas
+# - cria uma senha de painel e uma chave de calendário para cada site que ainda não tem
+#   (as senhas ficam SÓ em ~/Momozi/Barbearias/senhas-paineis.txt — não vão para o GitHub)
+# - gera os sites e publica cada um
+set -e
+cd "$(dirname "$0")"
+export CLOUDFLARE_ACCOUNT_ID=b69a06e3ea621f92aac4ead6b7b3b419
+W="npx -y wrangler@4"
+SENHAS=~/Momozi/Barbearias/senhas-paineis.txt
+
+# 1. banco
+ID=$($W d1 list --json 2>/dev/null | python3 -c "import json,sys;print(next((d['uuid'] for d in json.load(sys.stdin) if d['name']=='agendas'),''))")
+if [ -z "$ID" ]; then
+  $W d1 create agendas >/dev/null
+  ID=$($W d1 list --json | python3 -c "import json,sys;print(next(d['uuid'] for d in json.load(sys.stdin) if d['name']=='agendas'))")
+fi
+echo "Banco D1: $ID"
+python3 -c "import json;json.dump({'database_name':'agendas','database_id':'$ID'},open('data/cloudflare.json','w'))"
+$W d1 execute agendas --remote --file worker/schema.sql >/dev/null
+echo "Tabelas ok"
+
+# 2. senhas e chaves (só para quem ainda não tem)
+python3 - "$SENHAS" <<'PY' > /tmp/lojas.sql
+import hashlib, json, secrets, sys, os
+arq = sys.argv[1]
+ja = set()
+if os.path.exists(arq):
+    ja = {l.split("|")[0].strip() for l in open(arq, encoding="utf-8") if "|" in l}
+novas = []
+for b in json.load(open("data/barbearias.json", encoding="utf-8")):
+    if b["slug"] in ja:
+        continue
+    pin = "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(8))
+    h = hashlib.sha256(f"{b['slug']}:{pin}".encode()).hexdigest()
+    print(f"INSERT OR IGNORE INTO lojas (slug, pin_hash, feed_key) VALUES ('{b['slug']}', '{h}', '{secrets.token_hex(16)}');")
+    novas.append(f"{b['slug']} | {b['nome']} | senha do painel: {pin}")
+if novas:
+    with open(arq, "a", encoding="utf-8") as f:
+        f.write("\n".join(novas) + "\n")
+PY
+if [ -s /tmp/lojas.sql ]; then $W d1 execute agendas --remote --file /tmp/lojas.sql >/dev/null; fi
+rm -f /tmp/lojas.sql
+chmod 600 "$SENHAS"
+echo "Senhas dos painéis em $SENHAS"
+
+# 3. gerar e publicar
+python3 gerar_sites.py >/dev/null
+for d in sites/*/; do
+  slug=$(basename "$d")
+  if $W deploy --config "${d}wrangler.toml" >/tmp/deploy.log 2>&1; then
+    echo "$slug ok"
+  else
+    echo "$slug FALHOU:"; grep -E "ERROR" /tmp/deploy.log | head -3
+  fi
+done
