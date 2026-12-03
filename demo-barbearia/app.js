@@ -59,14 +59,29 @@
   var voltar = $('.topo-voltar');
   if (voltar) window.addEventListener('scroll', function () { voltar.classList.toggle('on', window.scrollY > 600); }, { passive: true });
 
-  // ---------- Armazenamento ----------
-  function carregar() {
-    try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; }
+
+  // ---------- Agenda compartilhada (servidor /api) ----------
+  var PASSO = 30;
+  var HORARIO = info.horario || { 1: [540, 1140], 2: [540, 1140], 3: [540, 1140], 4: [540, 1140], 5: [540, 1140], 6: [540, 1020] };
+  var ALMOCO = info.almoco || [720, 780];
+  var PROFS = BARBEIROS.filter(function (b) { return b.id !== 'qualquer'; });
+
+  function api(metodo, caminho, dados, pin) {
+    var op = { method: metodo, headers: {} };
+    if (dados) { op.headers['content-type'] = 'application/json'; op.body = JSON.stringify(dados); }
+    if (pin) op.headers['x-pin'] = pin;
+    return fetch(caminho, op).then(function (r) {
+      return r.json().catch(function () { return {}; }).then(function (j) {
+        if (!r.ok) { var e = new Error(j.erro || 'Falha de conexão.'); e.status = r.status; throw e; }
+        return j;
+      });
+    });
   }
-  function salvar(arr) {
-    try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (e) { /* modo privado */ }
-  }
-  var agendamentos = carregar();
+
+  // horários que a própria cliente marcou neste aparelho (para ela poder cancelar)
+  function carregar() { try { return JSON.parse(localStorage.getItem(KEY)) || []; } catch (e) { return []; } }
+  function salvar(arr) { try { localStorage.setItem(KEY, JSON.stringify(arr)); } catch (e) { /* modo privado */ } }
+  var meus = carregar();
 
   // ---------- Datas / horários ----------
   function iso(d) { return d.getFullYear() + '-' + String(d.getMonth() + 1).padStart(2, '0') + '-' + String(d.getDate()).padStart(2, '0'); }
@@ -75,30 +90,33 @@
     for (var i = 0; i < n; i++) { out.push(new Date(d)); d.setDate(d.getDate() + 1); }
     return out;
   }
-  function horariosDoDia(d) {
-    var dow = d.getDay();
-    if (dow === 0) return [];
-    var fim = dow === 6 ? 17 : 19, out = [];
-    for (var h = 9; h < fim; h++) {
-      if (h === 12) continue; // almoço
-      out.push(String(h).padStart(2, '0') + ':00', String(h).padStart(2, '0') + ':30');
-    }
-    return out;
+  var hhmm = function (m) { return String(Math.floor(m / 60)).padStart(2, '0') + ':' + String(m % 60).padStart(2, '0'); };
+  var paraMin = function (h) { return +h.slice(0, 2) * 60 + +h.slice(3, 5); };
+  function expediente(di) { return HORARIO[new Date(di + 'T12:00:00').getDay()] || null; }
+  function duracao() {
+    var s = SERVICOS.find(function (x) { return x.id === sel.servico; });
+    return Math.ceil((s ? s.min : PASSO) / PASSO) * PASSO;
   }
-  // ocupação simulada determinística, para a agenda parecer real
-  function hash(s) { var h = 0; for (var i = 0; i < s.length; i++) { h = (h * 31 + s.charCodeAt(i)) | 0; } return Math.abs(h); }
-  function ocupadoSimulado(dataIso, hora, barb) { return hash(info.slug + dataIso + hora + barb) % 100 < 28; }
-  function ocupadoReal(dataIso, hora, barb) {
-    return agendamentos.some(function (a) { return a.data === dataIso && a.hora === hora && (barb === 'qualquer' || a.barbeiro === barb); });
+  var cacheDia = {};          // data -> {ocupados, bloqueios} | 'carregando' | 'erro'
+  function buscarDia(di, forcar) {
+    if (!forcar && cacheDia[di] && cacheDia[di] !== 'erro') return;
+    cacheDia[di] = 'carregando';
+    api('GET', '/api/horarios?data=' + di).then(function (j) { cacheDia[di] = j; }, function () { cacheDia[di] = 'erro'; })
+      .then(function () { if (sel.data === di) { renderHorarios(); renderResumo(); } });
   }
-  function livre(dataIso, hora, barb) {
+  function profLivre(dia, b, ini, fim) {
+    var choca = function (x) { return x.ini < fim && ini < x.fim; };
+    return !dia.ocupados.some(function (x) { return x.b === b && choca(x); }) &&
+      !dia.bloqueios.some(function (x) { return (x.b === null || x.b === b) && choca(x); });
+  }
+  function livre(di, ini) {
+    var dia = cacheDia[di], ex = expediente(di), fim = ini + duracao();
+    if (!dia || typeof dia === 'string' || !ex || fim > ex[1]) return false;
+    if (ini < ALMOCO[1] && ALMOCO[0] < fim) return false;
     var agora = new Date();
-    var dt = new Date(dataIso + 'T' + hora + ':00');
-    if (dt <= agora) return false;
-    if (barb === 'qualquer') {
-      return BARBEIROS.slice(1).some(function (b) { return !ocupadoSimulado(dataIso, hora, b.id) && !ocupadoReal(dataIso, hora, b.id); });
-    }
-    return !ocupadoSimulado(dataIso, hora, barb) && !ocupadoReal(dataIso, hora, barb);
+    if (di === iso(agora) && ini <= agora.getHours() * 60 + agora.getMinutes()) return false;
+    var alvo = sel.barbeiro === 'qualquer' ? PROFS : PROFS.filter(function (b) { return b.id === sel.barbeiro; });
+    return alvo.some(function (b) { return profLivre(dia, b.id, ini, fim); });
   }
 
   // ---------- Estado ----------
@@ -124,7 +142,7 @@
     if (io) observar();
     var c = $('#chipsServico'); c.innerHTML = '';
     SERVICOS.forEach(function (s) {
-      c.appendChild(botao('chip', s.nome + '<small>' + brl(s.preco) + '</small>', sel.servico === s.id, function () { sel.servico = s.id; render(); }));
+      c.appendChild(botao('chip', s.nome + '<small>' + brl(s.preco) + '</small>', sel.servico === s.id, function () { sel.servico = s.id; sel.hora = null; render(); }));
     });
   }
   function renderBarbeiros() {
@@ -133,24 +151,33 @@
       c.appendChild(botao('chip', b.nome + '<small>' + b.desc + '</small>', sel.barbeiro === b.id, function () { sel.barbeiro = b.id; sel.hora = null; render(); }));
     });
   }
+  function botaoDia(d, ativo, onClick) {
+    return botao('dia', '<small>' + DIAS_SEMANA[d.getDay()] + '</small><b>' + d.getDate() + '</b><small>' + String(d.getMonth() + 1).padStart(2, '0') + '</small>',
+      ativo, onClick, !expediente(iso(d)));
+  }
   function renderDias() {
     var c = $('#dias'); c.innerHTML = '';
     proximosDias(14).forEach(function (d) {
-      var di = iso(d), fechado = d.getDay() === 0;
-      c.appendChild(botao('dia', '<small>' + DIAS_SEMANA[d.getDay()] + '</small><b>' + d.getDate() + '</b><small>' + String(d.getMonth() + 1).padStart(2, '0') + '</small>',
-        sel.data === di, function () { sel.data = di; sel.hora = null; render(); }, fechado));
+      var di = iso(d);
+      c.appendChild(botaoDia(d, sel.data === di, function () { sel.data = di; sel.hora = null; buscarDia(di, true); render(); }));
     });
   }
   function renderHorarios() {
     var c = $('#horarios');
     if (!sel.data) { c.innerHTML = '<p class="dica">Escolha um dia para ver os horários livres.</p>'; return; }
+    var dia = cacheDia[sel.data];
+    if (!dia || dia === 'carregando') { c.innerHTML = '<p class="dica">Carregando horários…</p>'; return; }
+    if (dia === 'erro') { c.innerHTML = '<p class="dica">Não foi possível carregar a agenda. Verifique a internet e toque no dia de novo.</p>'; return; }
     c.innerHTML = '';
-    var hs = horariosDoDia(new Date(sel.data + 'T00:00:00')), algum = false;
-    hs.forEach(function (h) {
-      var ok = livre(sel.data, h, sel.barbeiro); if (ok) algum = true;
-      c.appendChild(botao('hora', h, sel.hora === h, function () { sel.hora = h; render(); }, !ok));
-    });
-    if (!algum) c.innerHTML = '<p class="dica">Sem horários livres neste dia. Tente outro.</p>';
+    var ex = expediente(sel.data), algum = false;
+    for (var m = ex[0]; m + PASSO <= ex[1]; m += PASSO) {
+      if (m >= ALMOCO[0] && m < ALMOCO[1]) continue;
+      (function (h, ok) {
+        if (ok) algum = true;
+        c.appendChild(botao('hora', h, sel.hora === h, function () { sel.hora = h; render(); }, !ok));
+      })(hhmm(m), livre(sel.data, m));
+    }
+    if (!algum) c.innerHTML = '<p class="dica">Sem horários livres neste dia' + (sel.servico ? ' para este serviço' : '') + '. Tente outro.</p>';
   }
   function fmtData(di) {
     var d = new Date(di + 'T00:00:00');
@@ -162,51 +189,26 @@
     if (!s || !sel.data || !sel.hora) { $('#resumo').textContent = 'Selecione serviço, profissional, dia e horário.'; return; }
     $('#resumo').innerHTML = '<strong>' + s.nome + '</strong> com ' + b.nome + ' — ' + fmtData(sel.data) + ' às <strong>' + sel.hora + '</strong> · ' + brl(s.preco);
   }
-  function itemHTML(a, comCancelar) {
-    var s = SERVICOS.find(function (x) { return x.id === a.servico; }) || { nome: a.servico, preco: 0 };
-    var b = BARBEIROS.find(function (x) { return x.id === a.barbeiro; }) || { nome: '' };
-    return '<div class="item"><div><div class="quando">' + fmtData(a.data) + ' · ' + a.hora + '</div><div class="det">' + s.nome + ' · ' + b.nome + ' · ' + esc(a.nome) + (a.exemplo ? ' (exemplo)' : '') + '</div></div>' +
-      (comCancelar ? '<button type="button" data-cancelar="' + a.id + '">Cancelar</button>' : '<div class="det">' + brl(s.preco) + '</div>') + '</div>';
-  }
-  function esc(t) { var d = document.createElement('div'); d.textContent = t; return d.innerHTML; }
+  function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
+  var nomeServ = function (id) { var s = SERVICOS.find(function (x) { return x.id === id; }); return s ? s.nome : id; };
+  var nomeProf = function (id) { var b = BARBEIROS.find(function (x) { return x.id === id; }); return b ? b.nome : id; };
   function renderMeus() {
-    var futuros = agendamentos.filter(function (a) { return new Date(a.data + 'T' + a.hora) > new Date(); })
+    var agora = new Date();
+    var futuros = meus.filter(function (a) { return new Date(a.data + 'T' + a.hora) > agora; })
       .sort(function (x, y) { return (x.data + x.hora).localeCompare(y.data + y.hora); });
-    $('#listaMeus').innerHTML = futuros.length ? futuros.map(function (a) { return itemHTML(a, true); }).join('') : '<p class="vazio">Você ainda não tem horários marcados.</p>';
-  }
-
-  // ---------- Painel do barbeiro ----------
-  var painelData = iso(new Date());
-  var NOMES = ['João', 'Pedro', 'Lucas', 'Rafael', 'Bruno', 'Diego', 'Matheus', 'André', 'Gustavo', 'Thiago'];
-  function renderPainel() {
-    var c = $('#painelDias'); c.innerHTML = '';
-    proximosDias(7).forEach(function (d) {
-      var di = iso(d);
-      c.appendChild(botao('dia', '<small>' + DIAS_SEMANA[d.getDay()] + '</small><b>' + d.getDate() + '</b>', painelData === di, function () { painelData = di; renderPainel(); }, d.getDay() === 0));
-    });
-    var itens = agendamentos.filter(function (a) { return a.data === painelData; });
-    horariosDoDia(new Date(painelData + 'T00:00:00')).forEach(function (h) {
-      BARBEIROS.slice(1).forEach(function (b) {
-        if (ocupadoSimulado(painelData, h, b.id)) {
-          var n = hash(painelData + h + b.id);
-          itens.push({ data: painelData, hora: h, barbeiro: b.id, servico: SERVICOS[n % SERVICOS.length].id, nome: NOMES[n % NOMES.length], exemplo: true });
-        }
-      });
-    });
-    itens.sort(function (x, y) { return x.hora.localeCompare(y.hora); });
-    $('#painelLista').innerHTML = itens.length ? itens.map(function (a) { return itemHTML(a, false); }).join('') : '<p class="dica">Nenhum agendamento neste dia.</p>';
-  }
-  function mostrarPainel() {
-    var on = location.hash === '#painel';
-    $('#painel').hidden = !on;
-    if (on) renderPainel();
+    $('#listaMeus').innerHTML = futuros.length ? futuros.map(function (a) {
+      return '<div class="item"><div><div class="quando">' + fmtData(a.data) + ' · ' + a.hora + '</div><div class="det">' +
+        esc(nomeServ(a.servico)) + ' · ' + esc(nomeProf(a.barbeiro)) + '</div></div><button type="button" data-cancelar="' + a.id + '">Cancelar</button></div>';
+    }).join('') : '<p class="vazio">Você ainda não tem horários marcados.</p>';
   }
 
   function render() { renderServicos(); renderBarbeiros(); renderDias(); renderHorarios(); renderResumo(); renderMeus(); }
 
-  // ---------- Eventos ----------
+  // ---------- Agendar ----------
+  var enviando = false;
   $('#formAgenda').addEventListener('submit', function (e) {
     e.preventDefault();
+    if (enviando) return;
     var nome = $('#cliNome').value.trim(), fone = $('#cliFone').value.replace(/\D/g, '');
     var erro = '';
     if (!sel.servico) erro = 'Escolha um serviço.';
@@ -216,36 +218,135 @@
     $('#erro').textContent = erro;
     if (erro) return;
 
-    var barb = sel.barbeiro;
-    if (barb === 'qualquer') {
-      var livreB = BARBEIROS.slice(1).find(function (b) { return !ocupadoSimulado(sel.data, sel.hora, b.id) && !ocupadoReal(sel.data, sel.hora, b.id); });
-      barb = livreB ? livreB.id : 'b1';
-    }
-    var a = { id: Date.now().toString(36), servico: sel.servico, barbeiro: barb, data: sel.data, hora: sel.hora, nome: nome, fone: fone };
-    agendamentos.push(a); salvar(agendamentos);
-
-    var s = SERVICOS.find(function (x) { return x.id === a.servico; });
-    var b = BARBEIROS.find(function (x) { return x.id === a.barbeiro; });
-    var txt = s.nome + ' com ' + b.nome + ' — ' + fmtData(a.data) + ' às ' + a.hora + '.';
-    $('#modalTexto').textContent = txt;
-    var msg = 'Olá! Agendei pelo site: ' + txt + ' Nome: ' + nome + '.';
-    $('#modalWhats').href = whatsBase + '?text=' + encodeURIComponent(msg);
-    $('#modal').hidden = false;
-
-    sel.hora = null; render();
+    var botaoEnviar = $('#formAgenda button[type=submit]');
+    enviando = true; botaoEnviar.disabled = true; botaoEnviar.textContent = 'Confirmando…';
+    api('POST', '/api/agendamentos', { servico: sel.servico, barbeiro: sel.barbeiro, data: sel.data, hora: sel.hora, nome: nome, fone: fone })
+      .then(function (r) {
+        meus.push({ id: r.id, token: r.token, data: r.data, hora: r.hora, servico: sel.servico, barbeiro: r.barbeiro });
+        salvar(meus);
+        var txt = nomeServ(sel.servico) + ' com ' + nomeProf(r.barbeiro) + ' — ' + fmtData(r.data) + ' às ' + r.hora + '.';
+        $('#modalTexto').textContent = txt;
+        $('#modalWhats').href = whatsBase + '?text=' + encodeURIComponent('Olá! Agendei pelo site: ' + txt + ' Nome: ' + nome + '.');
+        $('#modal').hidden = false;
+        sel.hora = null;
+      }, function (err) {
+        $('#erro').textContent = err.message;
+        if (err.status === 409) sel.hora = null;
+      })
+      .then(function () {
+        enviando = false; botaoEnviar.disabled = false; botaoEnviar.textContent = 'Confirmar agendamento';
+        if (sel.data) buscarDia(sel.data, true);
+        render();
+      });
   });
   $('#modalFechar').addEventListener('click', function () { $('#modal').hidden = true; location.hash = '#meus'; });
   $('#listaMeus').addEventListener('click', function (e) {
     var id = e.target.getAttribute('data-cancelar');
     if (!id) return;
-    agendamentos = agendamentos.filter(function (a) { return a.id !== id; });
-    salvar(agendamentos); render();
+    var a = meus.find(function (x) { return x.id === id; });
+    e.target.disabled = true; e.target.textContent = 'Cancelando…';
+    api('DELETE', '/api/agendamentos/' + id + '?token=' + encodeURIComponent(a.token)).then(null, function (err) {
+      if (err.status !== 404) throw err;           // 404: já tinha sido cancelado pelo estabelecimento
+    }).then(function () {
+      meus = meus.filter(function (x) { return x.id !== id; }); salvar(meus);
+      if (sel.data === a.data) buscarDia(a.data, true);
+      render();
+    }, function (err) { e.target.disabled = false; e.target.textContent = 'Cancelar'; alertaErro(err); });
   });
+  function alertaErro(err) { $('#erro').textContent = err.message; }
   $('#cliFone').addEventListener('input', function (e) {
     var v = e.target.value.replace(/\D/g, '').slice(0, 11);
     if (v.length > 6) v = '(' + v.slice(0, 2) + ') ' + v.slice(2, 3) + ' ' + v.slice(3, 7) + '-' + v.slice(7);
     else if (v.length > 2) v = '(' + v.slice(0, 2) + ') ' + v.slice(2);
     e.target.value = v;
+  });
+
+  // ---------- Painel do estabelecimento (com senha) ----------
+  var PIN_KEY = 'painel-pin:' + info.slug;
+  var pin = (function () { try { return sessionStorage.getItem(PIN_KEY) || ''; } catch (e) { return ''; } })();
+  var painelData = iso(new Date());
+
+  function painelEntrar(p) {
+    return api('POST', '/api/painel/entrar', {}, p).then(function () {
+      pin = p; try { sessionStorage.setItem(PIN_KEY, p); } catch (e) { /* ok */ }
+      $('#painelLogin').hidden = true; $('#painelApp').hidden = false;
+      renderPainel(); carregarFeed();
+    });
+  }
+  function renderPainel() {
+    var c = $('#painelDias'); c.innerHTML = '';
+    proximosDias(14).forEach(function (d) {
+      var di = iso(d);
+      var b = botaoDia(d, painelData === di, function () { painelData = di; renderPainel(); });
+      b.disabled = false; // no painel dá pra ver e bloquear qualquer dia
+      c.appendChild(b);
+    });
+    $('#bloqData').textContent = fmtData(painelData);
+    var lista = $('#painelLista');
+    lista.innerHTML = '<p class="dica">Carregando…</p>';
+    api('GET', '/api/painel/agenda?data=' + painelData, null, pin).then(function (j) {
+      var itens = j.agendamentos.map(function (a) {
+        return { ini: a.ini, html: '<div class="item"><div><div class="quando">' + hhmm(a.ini) + '–' + hhmm(a.fim) + ' · ' + esc(a.nome) + '</div><div class="det">' +
+          esc(nomeServ(a.servico)) + ' · ' + esc(nomeProf(a.barbeiro)) + ' · <a href="https://wa.me/55' + esc(a.fone.replace(/^55/, '')) + '" target="_blank" rel="noopener">WhatsApp</a></div></div>' +
+          '<button type="button" data-tipo="agendamentos" data-id="' + a.id + '">Cancelar</button></div>' };
+      }).concat(j.bloqueios.map(function (x) {
+        var quando = x.ini === 0 && x.fim === 1440 ? 'Dia inteiro' : hhmm(x.ini) + '–' + hhmm(x.fim);
+        return { ini: x.ini, html: '<div class="item bloqueio"><div><div class="quando">' + quando + ' · Bloqueado</div><div class="det">' +
+          (x.barbeiro ? esc(nomeProf(x.barbeiro)) : 'Todos') + (x.motivo ? ' · ' + esc(x.motivo) : '') + '</div></div>' +
+          '<button type="button" data-tipo="bloqueios" data-id="' + x.id + '">Liberar</button></div>' };
+      })).sort(function (p, q) { return p.ini - q.ini; }).map(function (i) { return i.html; });
+      lista.innerHTML = itens.length ? itens.join('') : '<p class="dica">Nenhum agendamento neste dia.</p>';
+    }, painelErro);
+  }
+  function painelErro(err) {
+    if (err.status === 401) { pin = ''; try { sessionStorage.removeItem(PIN_KEY); } catch (e) { /* ok */ } $('#painelApp').hidden = true; $('#painelLogin').hidden = false; }
+    $('#pinErro').textContent = err.message;
+  }
+  function carregarFeed() {
+    api('GET', '/api/painel/feed', null, pin).then(function (j) {
+      $('#feedUrl').value = j.url;
+      $('#feedApple').href = j.url.replace(/^https:/, 'webcal:');
+      $('#feedGoogle').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(j.url.replace(/^https:/, 'webcal:'));
+    }, painelErro);
+  }
+  function mostrarPainel() {
+    var on = location.hash === '#painel';
+    $('#painel').hidden = !on;
+    if (!on) return;
+    var bs = $('#bloqProf');
+    if (bs && !bs.options.length) {
+      bs.innerHTML = '<option value="todos">Todos</option>' + PROFS.map(function (b) { return '<option value="' + b.id + '">' + esc(b.nome) + '</option>'; }).join('');
+    }
+    if (pin) painelEntrar(pin).then(null, painelErro);
+  }
+  $('#painelLogin').addEventListener('submit', function (e) {
+    e.preventDefault();
+    $('#pinErro').textContent = '';
+    painelEntrar($('#pinCampo').value.trim()).then(null, painelErro);
+  });
+  $('#painelLista').addEventListener('click', function (e) {
+    var t = e.target.getAttribute('data-tipo'), id = e.target.getAttribute('data-id');
+    if (!t) return;
+    e.target.disabled = true;
+    api('DELETE', '/api/painel/' + t + '/' + id, null, pin).then(renderPainel, painelErro);
+  });
+  $('#formBloqueio').addEventListener('submit', function (e) {
+    e.preventDefault();
+    var diaTodo = $('#bloqDiaTodo').checked;
+    var dados = { data: painelData, barbeiro: $('#bloqProf').value, motivo: $('#bloqMotivo').value };
+    if (!diaTodo) { dados.inicio = $('#bloqIni').value; dados.fim = $('#bloqFim').value; }
+    api('POST', '/api/painel/bloqueios', dados, pin).then(function () { $('#bloqMotivo').value = ''; renderPainel(); }, painelErro);
+  });
+  $('#bloqDiaTodo').addEventListener('change', function (e) { $('#bloqHoras').hidden = e.target.checked; });
+  $('#feedCopiar').addEventListener('click', function () {
+    var v = $('#feedUrl').value, b = $('#feedCopiar');
+    var ok = function () { b.textContent = 'Copiado ✓'; setTimeout(function () { b.textContent = 'Copiar link'; }, 2000); };
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(v).then(ok);
+    else { $('#feedUrl').select(); try { document.execCommand('copy'); ok(); } catch (er) { /* ok */ } }
+  });
+  $('#painelSair').addEventListener('click', function () {
+    pin = ''; try { sessionStorage.removeItem(PIN_KEY); } catch (e) { /* ok */ }
+    $('#painelApp').hidden = true; $('#painelLogin').hidden = false; $('#pinCampo').value = '';
   });
   window.addEventListener('hashchange', mostrarPainel);
 

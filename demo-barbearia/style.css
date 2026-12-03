@@ -196,3 +196,20 @@ a{color:inherit}
   .js .reveal{opacity:1;transform:none}
   .js .reveal .linha{transform:none}
 }
+
+/* painel do estabelecimento */
+.painel-login{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;max-width:460px;margin:0 auto}
+.painel-login input{flex:1;min-width:200px}
+.painel-login .erro{flex-basis:100%;margin:6px 0 0}
+.painel-login input,.painel-box input,.painel-box select{background:#0f0f0f;border:1px solid #2e2e2e;color:#fff;border-radius:8px;padding:11px 12px;font:inherit}
+.painel-app{display:grid;gap:22px;max-width:760px;margin:0 auto}
+.painel-app .dias{margin:0 auto}
+.painel-box{background:#161616;border:1px solid var(--line);border-top:2px solid var(--gold);border-radius:12px;padding:20px;display:grid;gap:12px}
+.painel-box h3{margin:0;font-size:1.05rem;color:#fff}
+.linha-form{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.linha-form input:not([type=checkbox]),.linha-form select{flex:1;min-width:140px}
+.linha-form input[type=time]{flex:0 0 auto;min-width:0}
+.check-label{display:flex;gap:8px;align-items:center;color:#ddd}
+.item.bloqueio{border-left-color:#777;opacity:.85}
+.item .det a{color:var(--gold2)}
+.item button:disabled{opacity:.5}

@@ -144,8 +144,36 @@
     <span class="linha"></span>
     <p>Todos os agendamentos do dia, sem caderno e sem responder mensagem por mensagem.</p>
   </div>
-  <div class="dias" id="painelDias"></div>
-  <div id="painelLista" class="lista"></div>
+  <form id="painelLogin" class="painel-login">
+    <input id="pinCampo" type="password" autocomplete="current-password" placeholder="Senha do painel" required>
+    <button class="btn btn-gold" type="submit">Entrar</button>
+    <p class="erro" id="pinErro" role="alert"></p>
+  </form>
+  <div id="painelApp" class="painel-app" hidden>
+    <div class="dias" id="painelDias"></div>
+    <div id="painelLista" class="lista"></div>
+
+    <form id="formBloqueio" class="painel-box">
+      <h3>Bloquear horário — <span id="bloqData"></span></h3>
+      <div class="linha-form">
+        <label class="check-label"><input type="checkbox" id="bloqDiaTodo" checked> Dia inteiro</label>
+        <span id="bloqHoras" hidden>das <input type="time" id="bloqIni" value="12:00" step="1800"> às <input type="time" id="bloqFim" value="14:00" step="1800"></span>
+      </div>
+      <div class="linha-form">
+        <select id="bloqProf" aria-label="Profissional"></select>
+        <input id="bloqMotivo" maxlength="80" placeholder="Motivo (opcional): folga, feriado…">
+        <button class="btn btn-gold btn-sm" type="submit">Bloquear</button>
+      </div>
+    </form>
+
+    <div class="painel-box">
+      <h3>Agenda no seu celular</h3>
+      <p class="dica">Assine uma vez e todos os agendamentos aparecem na agenda do celular. O iPhone atualiza em minutos; o Google Agenda pode levar algumas horas — para ver na hora, use este painel.</p>
+      <div class="linha-form"><input id="feedUrl" readonly aria-label="Link da agenda"><button type="button" class="btn btn-ghost btn-sm" id="feedCopiar">Copiar link</button></div>
+      <div class="linha-form"><a class="btn btn-gold btn-sm" id="feedApple">Adicionar no iPhone</a><a class="btn btn-gold btn-sm" id="feedGoogle" target="_blank" rel="noopener">Adicionar no Google Agenda</a></div>
+    </div>
+    <p class="centro"><button type="button" class="btn btn-ghost btn-sm" id="painelSair">Sair do painel</button></p>
+  </div>
 </section>
 
 <footer class="rodape">
