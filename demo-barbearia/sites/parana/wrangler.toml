@@ -1,0 +1,20 @@
+name = "barbearia-parana"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/agenda.ics"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "agendas"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[vars]
+LOJA = "parana"
+NOME = "Barbearia Paraná"
+SERVICOS = '{"corte": 30, "barba": 30, "combo": 60, "degrade": 40, "sobrancelha": 15, "pigmentacao": 30}'
+NOMES_SERVICOS = '{"corte": "Corte", "barba": "Barba", "combo": "Corte + Barba", "degrade": "Degradê na navalha", "sobrancelha": "Sobrancelha", "pigmentacao": "Pigmentação"}'
+BARBEIROS = '[{"id": "b1", "nome": "Barbeiro 1"}, {"id": "b2", "nome": "Barbeiro 2"}]'

@@ -47,11 +47,35 @@ def iniciais(nome):
     return "".join(p[0] for p in pal[:2]).upper() or nome[0]
 
 
+# Serviços e profissionais padrão (os mesmos do app.js); cada barbearia pode ter os seus em data/barbearias.json
+SERVICOS_PADRAO = [
+    {"id": "corte", "nome": "Corte", "preco": 45, "min": 30},
+    {"id": "barba", "nome": "Barba", "preco": 35, "min": 30},
+    {"id": "combo", "nome": "Corte + Barba", "preco": 70, "min": 60},
+    {"id": "degrade", "nome": "Degradê na navalha", "preco": 50, "min": 40},
+    {"id": "sobrancelha", "nome": "Sobrancelha", "preco": 15, "min": 15},
+    {"id": "pigmentacao", "nome": "Pigmentação", "preco": 40, "min": 30},
+]
+PROFISSIONAIS_PADRAO = [
+    {"id": "qualquer", "nome": "Sem preferência", "desc": "primeiro livre"},
+    {"id": "b1", "nome": "Barbeiro 1", "desc": "corte e degradê"},
+    {"id": "b2", "nome": "Barbeiro 2", "desc": "barba e navalha"},
+]
+CLOUDFLARE = json.loads((AQUI / "data" / "cloudflare.json").read_text(encoding="utf-8"))
+
+
+def projeto(slug):
+    return "los-angelos-barber" if slug == "los-angelos" else f"barbearia-{slug}"
+
+
 def gerar(b, t):
-    pasta = SAIDA / b["slug"]
-    if pasta.exists():
-        shutil.rmtree(pasta)
+    raiz = SAIDA / b["slug"]
+    if raiz.exists():
+        shutil.rmtree(raiz)
+    pasta = raiz / "public"          # arquivos do site
     pasta.mkdir(parents=True)
+    (raiz / "src").mkdir()
+    shutil.copy(AQUI / "worker" / "index.js", raiz / "src" / "index.js")
     for arq in ("style.css", "app.js"):
         shutil.copy(AQUI / arq, pasta / arq)
 
@@ -97,20 +121,41 @@ def gerar(b, t):
         pagina = "\n".join(linhas)
     (pasta / "index.html").write_text(pagina, encoding="utf-8")
 
+    servicos = b.get("servicos") or SERVICOS_PADRAO
+    profs = b.get("barbeiros") or PROFISSIONAIS_PADRAO
     config = {k: b[k] for k in ("slug", "nome", "cidade", "bairro", "endereco", "whatsapp")}
+    if b.get("servicos"):
+        config["servicos"] = servicos
+    if b.get("barbeiros"):
+        config["barbeiros"] = profs
+    tq = lambda v: "'" + json.dumps(v, ensure_ascii=False).replace("'", "\\u0027") + "'"
+    (raiz / "wrangler.toml").write_text(
+        f'name = "{projeto(b["slug"])}"\n'
+        'main = "src/index.js"\n'
+        'compatibility_date = "2026-12-01"\n\n'
+        '[assets]\ndirectory = "./public"\nbinding = "ASSETS"\nrun_worker_first = ["/api/*", "/agenda.ics"]\n\n'
+        f'[[d1_databases]]\nbinding = "DB"\ndatabase_name = "{CLOUDFLARE["database_name"]}"\ndatabase_id = "{CLOUDFLARE["database_id"]}"\n\n'
+        '[vars]\n'
+        f'LOJA = "{b["slug"]}"\n'
+        f'NOME = {json.dumps(b["nome"], ensure_ascii=False)}\n'
+        f'SERVICOS = {tq({s["id"]: s["min"] for s in servicos})}\n'
+        f'NOMES_SERVICOS = {tq({s["id"]: s["nome"] for s in servicos})}\n'
+        f'BARBEIROS = {tq([{"id": p["id"], "nome": p["nome"]} for p in profs if p["id"] != "qualquer"])}\n',
+        encoding="utf-8",
+    )
     (pasta / "config.js").write_text(
         "// Dados da barbearia. Para mudar serviços/preços, adicione \"servicos\": [{id, nome, preco, min}]\n"
         "// e para os barbeiros, \"barbeiros\": [{id, nome, desc}] (o primeiro deve ser 'Sem preferência').\n"
         "window.SITE = " + json.dumps(config, ensure_ascii=False, indent=2) + ";\n",
         encoding="utf-8",
     )
-    (pasta / "README.md").write_text(
+    (raiz / "README.md").write_text(
         f"# {b['nome']} — site com agendamento online\n\n"
         f"Prévia de site para **{b['nome']}** ({local}).\n\n"
         "- Agendamento online: serviço, profissional, dia e horário; confirmação pelo WhatsApp da barbearia.\n"
         "- Área \"Meus horários\" para o cliente e painel do barbeiro (abra o site com `#painel` no fim do endereço).\n"
-        "- Site estático: basta publicar a pasta (Vercel, Netlify ou GitHub Pages).\n\n"
-        "Cores e fonte ficam no `<style>` logo após o `style.css` em `index.html`; dados da barbearia em `config.js`.\n\n"
+        "- Agenda compartilhada: Cloudflare Worker (`src/index.js`) + banco D1; publique com `npx wrangler deploy`.\n\n"
+        "Cores e fonte ficam no `<style>` logo após o `style.css` em `public/index.html`; dados em `public/config.js` e `wrangler.toml`.\n\n"
         "Desenvolvido por Felipe Bernardes.\n",
         encoding="utf-8",
     )
