@@ -179,5 +179,77 @@
   "maiusculas": true,
   "padrao": "diagonal",
   "slogan": "Estilo e sofisticação em cada corte. Agende seu horário e transforme seu visual."
+ },
+ "premium-cachoeirinha": {
+  "dark": "#101010",
+  "dark2": "#222222",
+  "accent": "#c9a24a",
+  "accent2": "#e0bd6a",
+  "bg": "#f5f2ec",
+  "onAccent": "#101010",
+  "fonte": "Cinzel",
+  "maiusculas": true,
+  "padrao": "radial",
+  "slogan": "Atendimento premium em Cachoeirinha: corte, barba e acabamento impecável."
+ },
+ "barber-house-sapucaia": {
+  "dark": "#12161c",
+  "dark2": "#1f2732",
+  "accent": "#4fa3e0",
+  "accent2": "#86c3ef",
+  "bg": "#f1f5f9",
+  "onAccent": "#0b1118",
+  "fonte": "Bebas Neue",
+  "maiusculas": true,
+  "padrao": "grade",
+  "slogan": "A casa da barba em Sapucaia do Sul."
+ },
+ "heisenberg": {
+  "dark": "#0d1a12",
+  "dark2": "#163023",
+  "accent": "#59c27a",
+  "accent2": "#8fdcaa",
+  "bg": "#f0f7f2",
+  "onAccent": "#0d1a12",
+  "fonte": "Russo One",
+  "maiusculas": true,
+  "padrao": "diagonal",
+  "slogan": "Corte com fórmula própria em Viamão. Say my name."
+ },
+ "la-omerta": {
+  "dark": "#0e0e0e",
+  "dark2": "#1f1a17",
+  "accent": "#b3202a",
+  "accent2": "#e0525b",
+  "bg": "#f6f2f0",
+  "onAccent": "#ffffff",
+  "fonte": "Playfair Display",
+  "maiusculas": false,
+  "padrao": "polo",
+  "slogan": "Barbearia de respeito no Pinheiro, em São Leopoldo."
+ },
+ "bruttus": {
+  "dark": "#151210",
+  "dark2": "#2a221c",
+  "accent": "#d9822b",
+  "accent2": "#f0a85a",
+  "bg": "#f6f1eb",
+  "onAccent": "#151210",
+  "fonte": "Anton",
+  "maiusculas": true,
+  "padrao": "diagonal",
+  "slogan": "Corte bruto, acabamento fino. Agenda pelo WhatsApp em São Leopoldo."
+ },
+ "baumbilonia": {
+  "dark": "#121019",
+  "dark2": "#221d33",
+  "accent": "#a98be8",
+  "accent2": "#c9b4f5",
+  "bg": "#f4f1fb",
+  "onAccent": "#121019",
+  "fonte": "Righteous",
+  "maiusculas": false,
+  "padrao": "estrelas",
+  "slogan": "Hora marcada e atendimento sem pressa em São Leopoldo."
  }
 }

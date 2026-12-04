@@ -119,5 +119,53 @@ window.BARBEARIAS = [
   "bairro": "Mal. Rondon",
   "endereco": "Av. Farroupilha, 4025",
   "whatsapp": "51999364443"
+ },
+ {
+  "slug": "premium-cachoeirinha",
+  "nome": "Barbearia Premium",
+  "cidade": "Cachoeirinha",
+  "bairro": "-",
+  "endereco": "Av. Estados Unidos, 620",
+  "whatsapp": "51991093322"
+ },
+ {
+  "slug": "barber-house-sapucaia",
+  "nome": "Barber House Barbearia",
+  "cidade": "Sapucaia do Sul",
+  "bairro": "-",
+  "endereco": "Av. Sapucaia, 2374",
+  "whatsapp": "51998277869"
+ },
+ {
+  "slug": "heisenberg",
+  "nome": "Barbearia Heisenberg",
+  "cidade": "Viamão",
+  "bairro": "-",
+  "endereco": "Av. Senador Salgado Filho, 5514",
+  "whatsapp": "51985576401"
+ },
+ {
+  "slug": "la-omerta",
+  "nome": "Barbearia La Omerta",
+  "cidade": "São Leopoldo",
+  "bairro": "Pinheiro",
+  "endereco": "R. Bolívia, 49",
+  "whatsapp": "51998220171"
+ },
+ {
+  "slug": "bruttus",
+  "nome": "Bruttus Barbearia",
+  "cidade": "São Leopoldo",
+  "bairro": "-",
+  "endereco": "-",
+  "whatsapp": "51982830086"
+ },
+ {
+  "slug": "baumbilonia",
+  "nome": "Barbearia Baumbilônia",
+  "cidade": "São Leopoldo",
+  "bairro": "-",
+  "endereco": "-",
+  "whatsapp": "51995093609"
  }
 ];

@@ -11,14 +11,14 @@ from openpyxl import Workbook
 from openpyxl.styles import Alignment, Font, PatternFill
 from openpyxl.worksheet.datavalidation import DataValidation
 
-from gerar_sites import site_url, projeto
+from gerar_sites import site_url, projeto, saloes
 
 AQUI = Path(__file__).parent
-dados = json.loads((AQUI / "data" / "saloes.json").read_text(encoding="utf-8"))
+dados = saloes  # salões, manicures e os outros ramos (data/outros.json)
 
 MENSAGEM = (
     "Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.\n\n"
-    "Fiz uma demonstração de site para {nome}, com agendamento online: a cliente escolhe o serviço, a profissional, "
+    "Fiz uma demonstração de site para {nome}, com agendamento online: {quem} escolhe o serviço, {prof}"
     "o dia e o horário, só aparecem os horários livres e a confirmação chega no WhatsApp de vocês.\n\n"
     "Dá uma olhada (abre melhor no celular):\n{link}\n\n"
     "Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês."
@@ -38,8 +38,14 @@ ESPECIAIS = {
 }
 
 
+QUEM = {"tatuagem": ("o cliente", "o tatuador, "), "pet": ("o tutor", ""), "depilacao": ("a cliente", "a profissional, ")}
+RAMO = {"unhas": "Manicure", "salao": "Salão", "sobrancelha": "Sobrancelha e cílios", "tatuagem": "Tatuagem",
+        "depilacao": "Depilação", "pet": "Banho e tosa"}
+
+
 def mensagem(s, link):
-    return ESPECIAIS.get(s["slug"], MENSAGEM).format(nome=s["nome"], link=link)
+    quem, prof = QUEM.get(s["tipo"], ("a cliente", "a profissional, "))
+    return ESPECIAIS.get(s["slug"], MENSAGEM).format(nome=s["nome"], link=link, quem=quem, prof=prof)
 
 
 def fone_fmt(d):
@@ -63,7 +69,7 @@ for i, s in enumerate(dados, start=1):
     msg = mensagem(s, link)
     wa = f"https://wa.me/55{s['whatsapp']}?text={quote(msg)}"
     status = "Em conversa" if s["slug"] in ESPECIAIS else "A enviar"
-    ws.append([i, s["nome"], "Manicure / unhas" if s["tipo"] == "unhas" else "Salão de beleza", s["cidade"], s["bairro"],
+    ws.append([i, s["nome"], RAMO[s["tipo"]], s["cidade"], s["bairro"],
                s["endereco"], fone_fmt(s["whatsapp"]), s["instagram"], s["avaliacao"], link, "Abrir conversa", msg, status, None])
     r = ws.max_row
     ws.cell(r, 10).hyperlink = link
@@ -111,7 +117,7 @@ for b in ordem:
     e = _html.escape
     cards.append(f"""<article class="card{' alerta' if aviso else ''}">
   <header><div><h2>{e(b['nome'])}</h2><p>{e(b['cidade'])}{' · ' + e(b['bairro']) if b['bairro'] != '-' else ''} · WhatsApp {fone_fmt(b['whatsapp'])}</p></div>
-  <span class="tag">{'Manicure' if b['tipo'] == 'unhas' else 'Salão'} · ⭐ {e(b['avaliacao'])}</span></header>
+  <span class="tag">{RAMO[b['tipo']]}{' · ⭐ ' + e(b['avaliacao']) if b['avaliacao'] != '-' else ''}</span></header>
   {f'<p class="aviso">{e(aviso)}</p>' if aviso else ''}
   <div class="msg">{e(msg)}</div>
   <div class="acoes"><button type="button" class="copiar">Copiar mensagem</button>

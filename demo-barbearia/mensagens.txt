@@ -85,6 +85,30 @@ https://barbearia-alex-tavares.fgbernardes98.workers.dev/
 Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
 
 ============================================================
+Barbearia Heisenberg — Viamão — WhatsApp (51) 9 8557-6401
+------------------------------------------------------------
+Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
+
+Fiz uma demonstração de site para a Barbearia Heisenberg, com marcação de horário direto pelo WhatsApp: o cliente escolhe o serviço, o barbeiro, o dia e o horário, e a confirmação chega no WhatsApp de vocês.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-heisenberg.fgbernardes98.workers.dev/
+
+Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
+
+============================================================
+Barbearia La Omerta — São Leopoldo — WhatsApp (51) 9 9822-0171
+------------------------------------------------------------
+Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
+
+Fiz uma demonstração de site para a Barbearia La Omerta, com marcação de horário direto pelo WhatsApp: o cliente escolhe o serviço, o barbeiro, o dia e o horário, e a confirmação chega no WhatsApp de vocês.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-la-omerta.fgbernardes98.workers.dev/
+
+Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
+
+============================================================
 Barbearia Mamute — Gravataí — WhatsApp (51) 9 8525-3484
 ------------------------------------------------------------
 Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
@@ -93,6 +117,18 @@ Fiz uma demonstração de site próprio para a Barbearia Mamute, com marcação 
 
 Dá uma olhada (abre melhor no celular):
 https://barbearia-mamute.fgbernardes98.workers.dev/
+
+Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês, e dá pra continuar usando o app de agendamento que já têm.
+
+============================================================
+Barbearia Premium — Cachoeirinha — WhatsApp (51) 9 9109-3322
+------------------------------------------------------------
+Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
+
+Fiz uma demonstração de site próprio para a Barbearia Premium, com marcação de horário direto pelo WhatsApp: o cliente escolhe o serviço, o barbeiro, o dia e o horário, e a confirmação chega no WhatsApp de vocês.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-premium-cachoeirinha.fgbernardes98.workers.dev/
 
 Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês, e dá pra continuar usando o app de agendamento que já têm.
 
@@ -117,6 +153,30 @@ Fiz uma demonstração de site para a Barbearia e Brechó Paraíso Nº 55, com m
 
 Dá uma olhada (abre melhor no celular):
 https://barbearia-paraiso-55.fgbernardes98.workers.dev/
+
+Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
+
+============================================================
+Barber House Barbearia — Sapucaia do Sul — WhatsApp (51) 9 9827-7869
+------------------------------------------------------------
+Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
+
+Fiz uma demonstração de site para a Barber House Barbearia, com marcação de horário direto pelo WhatsApp: o cliente escolhe o serviço, o barbeiro, o dia e o horário, e a confirmação chega no WhatsApp de vocês.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-barber-house-sapucaia.fgbernardes98.workers.dev/
+
+Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
+
+============================================================
+Bruttus Barbearia — São Leopoldo — WhatsApp (51) 9 8283-0086
+------------------------------------------------------------
+Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
+
+Fiz uma demonstração de site para a Bruttus Barbearia, com marcação de horário direto pelo WhatsApp: o cliente escolhe o serviço, o barbeiro, o dia e o horário, e a confirmação chega no WhatsApp de vocês.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-bruttus.fgbernardes98.workers.dev/
 
 Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
 
@@ -180,5 +240,18 @@ Fiz uma demonstração de site para a Los Angelo's Barber, com marcação de hor
 
 Dá uma olhada (abre melhor no celular):
 https://los-angelos-barber.fgbernardes98.workers.dev/
+
+Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
+
+============================================================
+Barbearia Baumbilônia — São Leopoldo — WhatsApp (51) 9 9509-3609
+⚠ Confirmar antes de enviar: Fonte trazia o número sem DDD (995093609); 51 presumido — confirmar.
+------------------------------------------------------------
+Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
+
+Fiz uma demonstração de site para a Barbearia Baumbilônia, com marcação de horário direto pelo WhatsApp: o cliente escolhe o serviço, o barbeiro, o dia e o horário, e a confirmação chega no WhatsApp de vocês.
+
+Dá uma olhada (abre melhor no celular):
+https://barbearia-baumbilonia.fgbernardes98.workers.dev/
 
 Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
