@@ -11,6 +11,18 @@ Funciona assim: a cliente escolhe o serviço, o dia e o horário, e só aparecem
 Os preços e tempos ali são de exemplo: me manda os teus que eu ajusto, junto com teus horários de atendimento e algumas fotos dos teus trabalhos. A semana de teste é grátis, e se não gostar não paga nada 😊
 
 ============================================================
+Amigo Pet — Porto Alegre — WhatsApp (51) 9 8598-2159
+------------------------------------------------------------
+Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
+
+Fiz uma demonstração de site para Amigo Pet, com agendamento online: o tutor escolhe o serviço, o dia e o horário, só aparecem os horários livres e a confirmação chega no WhatsApp de vocês.
+
+Dá uma olhada (abre melhor no celular):
+https://pet-amigo-pet.fgbernardes98.workers.dev/
+
+Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
+
+============================================================
 BeYou Nails Studio — Porto Alegre — WhatsApp (51) 9 9180-8092
 ------------------------------------------------------------
 Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
@@ -67,6 +79,18 @@ Fiz uma demonstração de site para Bárbara Kaína Nails, com agendamento onlin
 
 Dá uma olhada (abre melhor no celular):
 https://salao-barbara-kaina.fgbernardes98.workers.dev/
+
+Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
+
+============================================================
+Castela Tattoo Shop — Porto Alegre — WhatsApp (51) 9 9963-4298
+------------------------------------------------------------
+Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
+
+Fiz uma demonstração de site para Castela Tattoo Shop, com agendamento online: o cliente escolhe o serviço, o tatuador, o dia e o horário, só aparecem os horários livres e a confirmação chega no WhatsApp de vocês.
+
+Dá uma olhada (abre melhor no celular):
+https://tattoo-castela-tattoo.fgbernardes98.workers.dev/
 
 Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
 
@@ -299,6 +323,18 @@ https://salao-fios-e-formas.fgbernardes98.workers.dev/
 Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
 
 ============================================================
+Spa dos Cílios — Porto Alegre — WhatsApp (51) 9 8430-6040
+------------------------------------------------------------
+Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
+
+Fiz uma demonstração de site para Spa dos Cílios, com agendamento online: a cliente escolhe o serviço, a profissional, o dia e o horário, só aparecem os horários livres e a confirmação chega no WhatsApp de vocês.
+
+Dá uma olhada (abre melhor no celular):
+https://studio-spa-dos-cilios.fgbernardes98.workers.dev/
+
+Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
+
+============================================================
 Studio Art Salão de Beleza — Porto Alegre — WhatsApp (51) 9 9847-8060
 ------------------------------------------------------------
 Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
@@ -319,6 +355,18 @@ Fiz uma demonstração de site para Studio Madame D' Estilo, com agendamento onl
 
 Dá uma olhada (abre melhor no celular):
 https://salao-madame-d-estilo.fgbernardes98.workers.dev/
+
+Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
+
+============================================================
+Style Tattoo Studio — Porto Alegre — WhatsApp (51) 9 8437-7147
+------------------------------------------------------------
+Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
+
+Fiz uma demonstração de site para Style Tattoo Studio, com agendamento online: o cliente escolhe o serviço, o tatuador, o dia e o horário, só aparecem os horários livres e a confirmação chega no WhatsApp de vocês.
+
+Dá uma olhada (abre melhor no celular):
+https://tattoo-style-tattoo.fgbernardes98.workers.dev/
 
 Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
 
@@ -431,6 +479,30 @@ https://salao-marines-constante.fgbernardes98.workers.dev/
 Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
 
 ============================================================
+Express Depilação — Canoas — WhatsApp (51) 9 9947-6703
+------------------------------------------------------------
+Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
+
+Fiz uma demonstração de site para Express Depilação, com agendamento online: a cliente escolhe o serviço, a profissional, o dia e o horário, só aparecem os horários livres e a confirmação chega no WhatsApp de vocês.
+
+Dá uma olhada (abre melhor no celular):
+https://estetica-express-depilacao.fgbernardes98.workers.dev/
+
+Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
+
+============================================================
+Full Laser Depilação — Canoas — WhatsApp (51) 9 8995-7777
+------------------------------------------------------------
+Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
+
+Fiz uma demonstração de site para Full Laser Depilação, com agendamento online: a cliente escolhe o serviço, a profissional, o dia e o horário, só aparecem os horários livres e a confirmação chega no WhatsApp de vocês.
+
+Dá uma olhada (abre melhor no celular):
+https://estetica-full-laser.fgbernardes98.workers.dev/
+
+Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
+
+============================================================
 Guria Bonita Studio de Beleza — Canoas — WhatsApp (51) 9 9783-3900
 ------------------------------------------------------------
 Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
@@ -499,6 +571,18 @@ Fiz uma demonstração de site para Nail Studio Idenhá Haeffener, com agendamen
 
 Dá uma olhada (abre melhor no celular):
 https://salao-idenha.fgbernardes98.workers.dev/
+
+Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
+
+============================================================
+Nayara Nunes Sobrancelhas — Gravataí — WhatsApp (51) 9 8225-7779
+------------------------------------------------------------
+Olá, tudo bem? Me chamo Felipe, sou desenvolvedor de sites e softwares aqui da região de Porto Alegre.
+
+Fiz uma demonstração de site para Nayara Nunes Sobrancelhas, com agendamento online: a cliente escolhe o serviço, a profissional, o dia e o horário, só aparecem os horários livres e a confirmação chega no WhatsApp de vocês.
+
+Dá uma olhada (abre melhor no celular):
+https://studio-nayara-nunes.fgbernardes98.workers.dev/
 
 Vocês teriam interesse em adquirir o site? Se quiserem, ajusto com os serviços, preços e fotos de vocês.
 

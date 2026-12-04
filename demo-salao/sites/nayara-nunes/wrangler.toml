@@ -1,0 +1,20 @@
+name = "studio-nayara-nunes"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/agenda.ics"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "agendas"
+database_id = "7e81eecd-865e-4793-9f40-f8b88f33dab3"
+
+[vars]
+LOJA = "studio-nayara-nunes"
+NOME = "Nayara Nunes Sobrancelhas"
+SERVICOS = '{"design": 30, "henna": 45, "brow": 60, "lash": 60, "extensao": 120, "micro": 120}'
+NOMES_SERVICOS = '{"design": "Design de sobrancelhas", "henna": "Design com henna", "brow": "Brow lamination", "lash": "Lash lifting", "extensao": "Extensão de cílios", "micro": "Micropigmentação"}'
+BARBEIROS = '[{"id": "p1", "nome": "Profissional 1"}, {"id": "p2", "nome": "Profissional 2"}]'

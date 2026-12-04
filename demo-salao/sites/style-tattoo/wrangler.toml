@@ -1,0 +1,20 @@
+name = "tattoo-style-tattoo"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/agenda.ics"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "agendas"
+database_id = "7e81eecd-865e-4793-9f40-f8b88f33dab3"
+
+[vars]
+LOJA = "tattoo-style-tattoo"
+NOME = "Style Tattoo Studio"
+SERVICOS = '{"avaliacao": 30, "pequena": 120, "media": 240, "retoque": 60, "piercing": 30}'
+NOMES_SERVICOS = '{"avaliacao": "Avaliação e orçamento", "pequena": "Tattoo pequena", "media": "Tattoo média", "retoque": "Retoque", "piercing": "Piercing"}'
+BARBEIROS = '[{"id": "t1", "nome": "Tatuador 1"}, {"id": "t2", "nome": "Tatuador 2"}]'

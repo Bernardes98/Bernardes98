@@ -1,0 +1,20 @@
+name = "estetica-express-depilacao"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = ["/api/*", "/agenda.ics"]
+
+[[d1_databases]]
+binding = "DB"
+database_name = "agendas"
+database_id = "7e81eecd-865e-4793-9f40-f8b88f33dab3"
+
+[vars]
+LOJA = "estetica-express-depilacao"
+NOME = "Express Depilação"
+SERVICOS = '{"buco": 15, "axila": 20, "pernas": 45, "virilha": 30, "laser": 30, "limpeza": 60}'
+NOMES_SERVICOS = '{"buco": "Buço", "axila": "Axilas", "pernas": "Pernas inteiras", "virilha": "Virilha", "laser": "Laser (sessão)", "limpeza": "Limpeza de pele"}'
+BARBEIROS = '[{"id": "p1", "nome": "Profissional 1"}, {"id": "p2", "nome": "Profissional 2"}]'

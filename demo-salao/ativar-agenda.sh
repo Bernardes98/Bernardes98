@@ -26,6 +26,8 @@ W d1 execute agendas --remote --file ../demo-barbearia/worker/schema.sql >/dev/n
 W d1 execute agendas --remote --file ../demo-barbearia/worker/migracao-001-obs.sql >/dev/null 2>&1 || true
 echo "Tabelas ok"
 
+python3 gerar_sites.py >/dev/null
+
 # 2. senhas e chaves (só para quem ainda não tem)
 python3 - "$SENHAS" <<'PY' > /tmp/lojas.sql
 import hashlib, json, secrets, sys, os
@@ -34,8 +36,8 @@ ja = set()
 if os.path.exists(arq):
     ja = {l.split("|")[0].strip() for l in open(arq, encoding="utf-8") if "|" in l}
 novas = []
-for b in json.load(open("data/saloes.json", encoding="utf-8")):
-    b["slug"] = "salao-" + b["slug"]
+for b in json.load(open("data/lojas.json", encoding="utf-8")):
+    b["slug"] = b["loja"]
     if b["slug"] in ja:
         continue
     pin = "".join(secrets.choice("abcdefghjkmnpqrstuvwxyz23456789") for _ in range(8))

@@ -178,5 +178,77 @@
   "fonte": "https://www.facebook.com/mrrochabarber/",
   "obs": "Perfil ativo no Instagram (409 posts), WhatsApp da bio confere com a planilha.",
   "ja_agenda": false
+ },
+ {
+  "slug": "premium-cachoeirinha",
+  "nome": "Barbearia Premium",
+  "cidade": "Cachoeirinha",
+  "bairro": "-",
+  "endereco": "Av. Estados Unidos, 620",
+  "whatsapp": "51991093322",
+  "instagram": "-",
+  "fonte": "https://barbeariapremium.ageenda.com.br/",
+  "obs": "Já usa página de agendamento (Ageenda) — oferecer site próprio como diferencial.",
+  "ja_agenda": true
+ },
+ {
+  "slug": "barber-house-sapucaia",
+  "nome": "Barber House Barbearia",
+  "cidade": "Sapucaia do Sul",
+  "bairro": "-",
+  "endereco": "Av. Sapucaia, 2374",
+  "whatsapp": "51998277869",
+  "instagram": "-",
+  "fonte": "https://www.facebook.com/BarberHouseMaua/",
+  "obs": "",
+  "ja_agenda": false
+ },
+ {
+  "slug": "heisenberg",
+  "nome": "Barbearia Heisenberg",
+  "cidade": "Viamão",
+  "bairro": "-",
+  "endereco": "Av. Senador Salgado Filho, 5514",
+  "whatsapp": "51985576401",
+  "instagram": "-",
+  "fonte": "https://www.facebook.com/p/Barbearia-Heisenberg-100060041123934/",
+  "obs": "Seg 14h–19h; ter a sáb 9h–19h.",
+  "ja_agenda": false
+ },
+ {
+  "slug": "la-omerta",
+  "nome": "Barbearia La Omerta",
+  "cidade": "São Leopoldo",
+  "bairro": "Pinheiro",
+  "endereco": "R. Bolívia, 49",
+  "whatsapp": "51998220171",
+  "instagram": "@barbearialaomerta",
+  "fonte": "https://www.instagram.com/barbearialaomerta/",
+  "obs": "",
+  "ja_agenda": false
+ },
+ {
+  "slug": "bruttus",
+  "nome": "Bruttus Barbearia",
+  "cidade": "São Leopoldo",
+  "bairro": "-",
+  "endereco": "-",
+  "whatsapp": "51982830086",
+  "instagram": "@bruttusbarbeariasl",
+  "fonte": "https://www.facebook.com/studiowillbarber/",
+  "obs": "Agenda pelo WhatsApp.",
+  "ja_agenda": false
+ },
+ {
+  "slug": "baumbilonia",
+  "nome": "Barbearia Baumbilônia",
+  "cidade": "São Leopoldo",
+  "bairro": "-",
+  "endereco": "-",
+  "whatsapp": "51995093609",
+  "instagram": "-",
+  "fonte": "https://www.facebook.com/BarbeariaBaumbilonia/",
+  "obs": "Fonte trazia o número sem DDD (995093609); 51 presumido — confirmar.",
+  "ja_agenda": false
  }
 ]

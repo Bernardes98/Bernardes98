@@ -62,6 +62,72 @@
       ],
       icones: { corte: 'tesoura', escova: 'secador', coloracao: 'pincel', hidratacao: 'flor', manicure: 'esmalte', maquiagem: 'pincel' },
       fotos: { corte: '1562322140-8baeececf3df', escova: '1580618672591-eb180b1a973f', coloracao: '1522337360788-8b13dee7a37e', hidratacao: '1515377905703-c4788e51af15', manicure: '1632345031435-8727f6897d53', maquiagem: '1487412947147-5cebf100ffc2' }
+    },
+    sobrancelha: {
+      servicos: [
+        { id: 'design', nome: 'Design de sobrancelhas', preco: 40, min: 30, desc: 'Desenho pensado para o formato do seu rosto, com acabamento natural.' },
+        { id: 'henna', nome: 'Design com henna', preco: 55, min: 45, desc: 'Preenche as falhas e realça o olhar por vários dias.' },
+        { id: 'brow', nome: 'Brow lamination', preco: 120, min: 60, desc: 'Fios alinhados, volumosos e no lugar por semanas.' },
+        { id: 'lash', nome: 'Lash lifting', preco: 120, min: 60, desc: 'Curvatura e destaque para os seus cílios naturais.' },
+        { id: 'extensao', nome: 'Extensão de cílios', preco: 180, min: 120, desc: 'Fio a fio ou volume, do natural ao marcante.' },
+        { id: 'micro', nome: 'Micropigmentação', preco: 400, min: 120, aPartir: true, desc: 'Sobrancelhas definidas por muito mais tempo, com técnica fio a fio.' }
+      ],
+      equipe: [
+        { id: 'qualquer', nome: 'Sem preferência', desc: 'primeira livre' },
+        { id: 'p1', nome: 'Profissional 1', desc: 'sobrancelhas e micro' },
+        { id: 'p2', nome: 'Profissional 2', desc: 'cílios' }
+      ],
+      icones: { design: 'pincel', henna: 'pincel', brow: 'pincel', lash: 'flor', extensao: 'flor', micro: 'pincel' },
+      fotos: { design: '1512290923902-8a9f81dc236c', henna: '1596462502278-27bfdc403348', brow: '1522335789203-aabd1fc54bc9', lash: '1512290923902-8a9f81dc236c', extensao: '1616394584738-fc6e612e71b9', micro: '1570172619644-dfd03ed5d881' }
+    },
+    tatuagem: {
+      servicos: [
+        { id: 'avaliacao', nome: 'Avaliação e orçamento', preco: 0, min: 30, desc: 'Conversa sobre a ideia, o tamanho e o local para montar o seu orçamento.' },
+        { id: 'pequena', nome: 'Tattoo pequena', preco: 200, min: 120, aPartir: true, desc: 'Traços finos, minimalistas e lettering.' },
+        { id: 'media', nome: 'Tattoo média', preco: 450, min: 240, aPartir: true, desc: 'Projetos com mais detalhe e sombreamento.' },
+        { id: 'retoque', nome: 'Retoque', preco: 0, min: 60, desc: 'Retoque de tattoo feita no estúdio, dentro do prazo.' },
+        { id: 'piercing', nome: 'Piercing', preco: 80, min: 30, aPartir: true, desc: 'Aplicação com material esterilizado e joia inclusa.' }
+      ],
+      equipe: [
+        { id: 'qualquer', nome: 'Sem preferência', desc: 'primeiro livre' },
+        { id: 't1', nome: 'Tatuador 1', desc: 'fine line e lettering' },
+        { id: 't2', nome: 'Tatuador 2', desc: 'realismo e blackwork' }
+      ],
+      icones: { avaliacao: 'pincel', pequena: 'pincel', media: 'pincel', retoque: 'pincel', piercing: 'navalha' },
+      fotos: { avaliacao: '1562962230-16e4623d36e6', pequena: '1598371839696-5c5bb00bdc28', media: '1611501275019-9b5cda994e8d', retoque: '1565058379802-bbe93b2f703a', piercing: '1598371839696-5c5bb00bdc28' }
+    },
+    depilacao: {
+      servicos: [
+        { id: 'buco', nome: 'Buço', preco: 15, min: 15, desc: 'Rápido, com cera de qualidade e cuidado com a pele.' },
+        { id: 'axila', nome: 'Axilas', preco: 25, min: 20, desc: 'Pele lisinha por semanas.' },
+        { id: 'pernas', nome: 'Pernas inteiras', preco: 60, min: 45, desc: 'Depilação completa com acabamento caprichado.' },
+        { id: 'virilha', nome: 'Virilha', preco: 50, min: 30, desc: 'Simples ou completa, com todo o cuidado.' },
+        { id: 'laser', nome: 'Laser (sessão)', preco: 150, min: 30, aPartir: true, desc: 'Redução definitiva dos pelos, com aparelho profissional.' },
+        { id: 'limpeza', nome: 'Limpeza de pele', preco: 120, min: 60, desc: 'Pele limpa, renovada e com viço.' }
+      ],
+      equipe: [
+        { id: 'qualquer', nome: 'Sem preferência', desc: 'primeira livre' },
+        { id: 'p1', nome: 'Profissional 1', desc: 'depilação' },
+        { id: 'p2', nome: 'Profissional 2', desc: 'laser e estética' }
+      ],
+      icones: { buco: 'flor', axila: 'flor', pernas: 'flor', virilha: 'flor', laser: 'raio', limpeza: 'flor' },
+      fotos: { buco: '1616394584738-fc6e612e71b9', axila: '1540555700478-4be289fbecef', pernas: '1519823551278-64ac92734fb1', virilha: '1560750588-73207b1ef5b8', laser: '1570172619644-dfd03ed5d881', limpeza: '1616394584738-fc6e612e71b9' }
+    },
+    pet: {
+      servicos: [
+        { id: 'banho', nome: 'Banho', preco: 50, min: 60, aPartir: true, desc: 'Banho com produtos próprios para cães e gatos, secagem e perfume.' },
+        { id: 'banhotosa', nome: 'Banho e tosa', preco: 90, min: 90, aPartir: true, desc: 'Banho completo e tosa na máquina ou na tesoura.' },
+        { id: 'higienica', nome: 'Tosa higiênica', preco: 40, min: 30, desc: 'Patinhas, barriga e áreas íntimas sempre limpinhas.' },
+        { id: 'hidratacao', nome: 'Hidratação', preco: 40, min: 30, desc: 'Pelagem macia, brilhante e desembaraçada.' },
+        { id: 'unhas', nome: 'Corte de unhas', preco: 20, min: 15, desc: 'Rápido e seguro, sem estresse para o pet.' }
+      ],
+      equipe: [
+        { id: 'qualquer', nome: 'Sem preferência', desc: 'primeiro livre' },
+        { id: 'p1', nome: 'Tosador 1', desc: 'banho e tosa' },
+        { id: 'p2', nome: 'Tosador 2', desc: 'banho e hidratação' }
+      ],
+      icones: { banho: 'pata', banhotosa: 'tesoura', higienica: 'tesoura', hidratacao: 'pata', unhas: 'pata' },
+      fotos: { banho: '1516734212186-a967f81ad0d7', banhotosa: '1548199973-03cce0bbc87b', higienica: '1583337130417-3346a1be7dee', hidratacao: '1600804340584-c7db2eacf0bf', unhas: '1587300003388-59208cc962cb' }
     }
   };
   var base = PADRAO[info.tipo] || PADRAO.barbearia;
@@ -90,6 +156,8 @@
 
   var $ = function (s) { return document.querySelector(s); };
   var brl = function (v) { return 'R$ ' + v.toFixed(2).replace('.', ','); };
+  // preço do serviço: 0 = sob consulta; aPartir = "a partir de"
+  function preco(s) { return !s.preco ? 'Sob consulta' : (s.aPartir ? 'a partir de ' : '') + brl(s.preco); }
   var local = [info.bairro, info.cidade].filter(function (x) { return x && x !== '-'; }).join(' · ') + ' · RS';
   var endereco = [info.endereco, info.bairro, info.cidade].filter(function (x) { return x && x !== '-'; }).join(', ') + ' - RS';
 
@@ -189,12 +257,12 @@
       return '<div class="servico reveal"><div class="foto" style="background-image:url(\'' + foto(s.id) + '\')"></div>' +
         '<div class="ic-serv"><svg><use href="#i-' + ic + '"/></svg></div><h3>' + s.nome + '</h3>' +
         (s.desc ? '<p class="desc">' + s.desc + '</p>' : '') +
-        '<div class="rodape-serv"><span class="preco">' + brl(s.preco) + '</span><span class="tempo"><svg><use href="#i-relogio"/></svg>' + s.min + ' min</span></div></div>';
+        '<div class="rodape-serv"><span class="preco">' + preco(s) + '</span><span class="tempo"><svg><use href="#i-relogio"/></svg>' + s.min + ' min</span></div></div>';
     }).join('');
     if (io) observar();
     var c = $('#chipsServico'); c.innerHTML = '';
     SERVICOS.forEach(function (s) {
-      c.appendChild(botao('chip', s.nome + '<small>' + brl(s.preco) + '</small>', sel.servico === s.id, function () {
+      c.appendChild(botao('chip', s.nome + '<small>' + preco(s) + '</small>', sel.servico === s.id, function () {
         sel.servico = s.id;
         var atual = BARBEIROS.find(function (b) { return b.id === sel.barbeiro; });
         if (atual && !faz(atual, s.id)) sel.barbeiro = PROFS.length === 1 ? PROFS[0].id : 'qualquer';
@@ -244,7 +312,7 @@
     var s = SERVICOS.find(function (x) { return x.id === sel.servico; });
     var b = BARBEIROS.find(function (x) { return x.id === sel.barbeiro; });
     if (!s || !sel.data || !sel.hora) { $('#resumo').textContent = 'Selecione serviço, profissional, dia e horário.'; return; }
-    $('#resumo').innerHTML = '<strong>' + s.nome + '</strong> com ' + b.nome + ' — ' + fmtData(sel.data) + ' às <strong>' + sel.hora + '</strong> · ' + brl(s.preco);
+    $('#resumo').innerHTML = '<strong>' + s.nome + '</strong> com ' + b.nome + ' — ' + fmtData(sel.data) + ' às <strong>' + sel.hora + '</strong> · ' + preco(s);
   }
   function esc(t) { var d = document.createElement('div'); d.textContent = t == null ? '' : t; return d.innerHTML; }
   var nomeServ = function (id) { var s = SERVICOS.find(function (x) { return x.id === id; }); return s ? s.nome : id; };
@@ -285,7 +353,7 @@
         var txt = nomeServ(sel.servico) + ' com ' + nomeProf(r.barbeiro) + ' — ' + fmtData(r.data) + ' às ' + r.hora + '.';
         $('#modalTexto').textContent = txt;
         var s = SERVICOS.find(function (x) { return x.id === sel.servico; });
-        var linhas = ['Olá! Agendei pelo site:', '', '*Serviço:* ' + s.nome + ' (' + brl(s.preco) + ')', '*Profissional:* ' + nomeProf(r.barbeiro),
+        var linhas = ['Olá! Agendei pelo site:', '', '*Serviço:* ' + s.nome + ' (' + preco(s) + ')', '*Profissional:* ' + nomeProf(r.barbeiro),
           '*Dia:* ' + fmtData(r.data) + ' às ' + r.hora, '*Nome:* ' + nome];
         if (obs) linhas.push('*Observação:* ' + obs);
         $('#modalWhats').href = whatsBase + '?text=' + encodeURIComponent(linhas.join('\n'));
