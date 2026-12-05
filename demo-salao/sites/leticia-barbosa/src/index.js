@@ -13,6 +13,8 @@ export default {
   async fetch(req, env) {
     const url = new URL(req.url);
     try {
+      // painel do salão: endereço próprio, serve a mesma página (o app.js mostra só o painel)
+      if (url.pathname === "/painel" || url.pathname === "/painel/") return env.ASSETS.fetch(new Request(new URL("/", url), req));
       if (url.pathname === "/agenda.ics") return await feedIcs(url, env);
       if (url.pathname.startsWith("/api/")) return await api(req, url, env);
     } catch (e) {

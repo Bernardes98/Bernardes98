@@ -439,9 +439,12 @@
       $('#feedGoogle').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent(j.url.replace(/^https:/, 'webcal:'));
     }, painelErro);
   }
+  // o painel fica num endereço próprio (/painel), fora da página inicial
   function mostrarPainel() {
-    var on = location.hash === '#painel';
+    var on = location.pathname.replace(/\/+$/, '') === '/painel';
     $('#painel').hidden = !on;
+    document.documentElement.classList.toggle('modo-painel', on);
+    if (on) document.title = 'Painel — ' + info.nome;
     if (!on) return;
     var bs = $('#bloqProf');
     if (bs && !bs.options.length) {
@@ -478,7 +481,6 @@
     pin = ''; try { sessionStorage.removeItem(PIN_KEY); } catch (e) { /* ok */ }
     $('#painelApp').hidden = true; $('#painelLogin').hidden = false; $('#pinCampo').value = '';
   });
-  window.addEventListener('hashchange', mostrarPainel);
 
   render();
   observar();

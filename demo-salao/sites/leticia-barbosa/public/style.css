@@ -216,3 +216,9 @@ a{color:inherit}
 .item .det a{color:var(--gold2)}
 .item button:disabled{opacity:.5}
 .campos .campo-largo{grid-column:1/-1}
+
+/* ---------- página do painel (/painel): só o painel, sem o site ---------- */
+.modo-painel .hero,.modo-painel .beneficios,.modo-painel #servicos,.modo-painel #agendar,.modo-painel #local,.modo-painel #meus,
+.modo-painel .topo nav,.modo-painel .topo-cta,.modo-painel .aba-agendar,.modo-painel .topo-voltar{display:none!important}
+.modo-painel .painel{min-height:70vh}
+.painel-app[hidden],.painel-login[hidden],[hidden]{display:none!important}
